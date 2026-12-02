@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Try ReadyUp</title>
+<link rel="icon" href="/favicon.png">
+<style>
+@font-face{font-family:Barlow;src:url(/fonts/BarlowCondensed_800ExtraBold.ttf) format('truetype');font-weight:800;font-display:swap}
+@font-face{font-family:Inter;src:url(/fonts/Inter_400Regular.ttf) format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url(/fonts/Inter_600SemiBold.ttf) format('truetype');font-weight:600;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#111;color:#F2F2EE;font:17px/1.5 Inter,system-ui,sans-serif;padding:48px 24px}
+main{max-width:420px;margin:0 auto}
+img{height:30px;width:auto;display:block;margin-bottom:40px}
+h1{font:800 58px/.92 Barlow,'Arial Narrow',sans-serif;text-transform:uppercase;margin:0 0 16px}
+p{margin:0 0 18px;color:#D9D9D4}
+a.btn{display:block;text-align:center;margin:28px 0 14px;padding:16px;border-radius:999px;background:#D4AF37;color:#141414;font-weight:600;text-decoration:none}
+a.btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.small{font-size:14px;color:#8E8E88}
+.code{font:800 28px/1 Barlow,'Arial Narrow',sans-serif;letter-spacing:4px;color:#D4AF37}
+</style>
+</head>
+<body>
+<main>
+  <img src="/logo.png" alt="ReadyUp">
+  <h1 id="t"></h1>
+  <p id="p"></p>
+  <a class="btn" id="open" href="#"></a>
+  <p class="small" id="s"></p>
+  <p class="small" id="c"></p>
+</main>
+<script>
+'use strict';
+const q = new URLSearchParams(location.search);
+const code = (q.get('c') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8);
+const nl = q.get('l') === 'nl' || (!q.get('l') && (navigator.language || '').startsWith('nl'));
+const W = nl
+  ? { t: 'Doe mee als gast', p: 'Je komt in een demoteam, zonder account of wachtwoord. Reageer op de training en kijk naar het scherm. Je gastaccount wordt vannacht verwijderd.', open: 'Open ReadyUp', s: 'Nog geen app? ReadyUp komt binnenkort in de App Store en Google Play. Tot die tijd werkt dit alleen met de testversie.', c: 'Code', none: 'Scan de QR-code op het scherm om mee te doen.' }
+  : { t: 'Join as a guest', p: 'You join a demo team, with no account and no password. Answer the training and watch the screen. Your guest account is deleted tonight.', open: 'Open ReadyUp', s: 'No app yet? ReadyUp is coming to the App Store and Google Play soon. Until then this only works with the test version.', c: 'Code', none: 'Scan the QR code on the screen to join.' };
+document.documentElement.lang = nl ? 'nl' : 'en';
+document.getElementById('t').textContent = W.t;
+document.getElementById('p').textContent = code ? W.p : W.none;
+document.getElementById('s').textContent = W.s;
+const a = document.getElementById('open');
+a.textContent = W.open;
+if (code) {
+  a.href = `readyup://guest?code=${code}&lang=${nl ? 'nl' : 'en'}`;
+  document.getElementById('c').innerHTML = `${W.c} <span class="code">${code}</span>`;
+} else a.hidden = true;
+</script>
+</body>
+</html>

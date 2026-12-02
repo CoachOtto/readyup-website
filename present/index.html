@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ReadyUp · presenter</title>
+<link rel="icon" href="/favicon.png">
+<style>
+@font-face{font-family:Barlow;src:url(/fonts/BarlowCondensed_800ExtraBold.ttf) format('truetype');font-weight:800;font-display:swap}
+@font-face{font-family:Inter;src:url(/fonts/Inter_400Regular.ttf) format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url(/fonts/Inter_600SemiBold.ttf) format('truetype');font-weight:600;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#111;color:#F2F2EE;font:16px/1.5 Inter,system-ui,sans-serif;padding:24px}
+main{width:100%;max-width:380px}
+h1{font:800 64px/.9 Barlow,'Arial Narrow',sans-serif;text-transform:uppercase;margin:0 0 6px}
+h1 span{color:#D4AF37}
+p{color:#8E8E88;margin:0 0 26px}
+label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+input[type=email],input[type=password]{width:100%;padding:13px 14px;border-radius:14px;border:1px solid #3A3A38;background:#1A1A19;color:#F2F2EE;font:inherit}
+input:focus-visible,button:focus-visible{outline:2px solid #D4AF37;outline-offset:2px}
+.check{display:flex;align-items:center;gap:10px;margin-top:18px;font-weight:400}
+button{margin-top:24px;width:100%;padding:14px;border-radius:999px;border:0;background:#D4AF37;color:#141414;font:600 16px Inter,system-ui,sans-serif;cursor:pointer}
+button[disabled]{opacity:.6;cursor:default}
+.err{background:#3A1717;color:#F6C9C9;border-radius:12px;padding:10px 12px;margin-top:16px;font-size:14px;display:none}
+.small{font-size:13px;color:#8E8E88;margin-top:18px}
+.small a{color:#F2F2EE}
+</style>
+</head>
+<body>
+<main>
+  <h1>Ready<span>Up</span></h1>
+  <p>Presenter login. Log in with your ReadyUp account.</p>
+  <form id="f">
+    <label for="email">Email</label>
+    <input id="email" type="email" autocomplete="username" required>
+    <label for="pw">Password</label>
+    <input id="pw" type="password" autocomplete="current-password" required>
+    <label class="check"><input id="nl" type="checkbox"> Start in Dutch</label>
+    <label class="check"><input id="rsrc" type="checkbox"> RSRC version (5% for good)</label>
+    <button id="go" type="submit">Open the presentation</button>
+    <div class="err" id="err" role="alert"></div>
+  </form>
+  <p class="small" id="out" hidden>Logged in. <a href="#" id="logout">Log out</a></p>
+</main>
+<script>
+// Wrapped in a function: the presentation is written into this same page, and its own
+// top-level names must not clash with these.
+(() => {
+'use strict';
+const URL_ = 'https://bbhygkwphpoxjmnoqdsu.supabase.co';
+const KEY = 'sb_publishable_5Z0HmsUOBe7eXeJgJlvp6w_GJsGczkt';
+const SESSION_KEY = 'readyup.present.session';
+const $ = (id) => document.getElementById(id);
+const params = new URLSearchParams(location.search);
+$('nl').checked = params.get('lang') === 'nl' || localStorage.getItem('readyup.present.lang') === 'nl';
+$('rsrc').checked = params.get('club') === 'rsrc';
+
+function saved() { try { return JSON.parse(localStorage.getItem(SESSION_KEY) || 'null'); } catch { return null; } }
+function save(s) { try { localStorage.setItem(SESSION_KEY, JSON.stringify(s)); } catch {} }
+function fail(msg) { const e = $('err'); e.textContent = msg; e.style.display = 'block'; $('go').disabled = false; $('go').textContent = 'Open the presentation'; }
+
+async function auth(body, grant) {
+  const r = await fetch(`${URL_}/auth/v1/token?grant_type=${grant}`, { method: 'POST', headers: { apikey: KEY, 'content-type': 'application/json' }, body: JSON.stringify(body) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.error_description || j.msg || 'That email and password do not match.');
+  save(j);
+  return j;
+}
+async function fresh() {
+  const s = saved();
+  if (!s) return null;
+  if (s.expires_at * 1000 > Date.now() + 60000) return s;
+  try { return await auth({ refresh_token: s.refresh_token }, 'refresh_token'); } catch { return null; }
+}
+async function open(s) {
+  const r = await fetch(`${URL_}/rest/v1/rpc/presentation_html`, { method: 'POST', headers: { apikey: KEY, authorization: `Bearer ${s.access_token}`, 'content-type': 'application/json' }, body: '{}' });
+  const j = await r.json().catch(() => null);
+  if (!r.ok) throw new Error((j && j.message) || 'Could not open the presentation.');
+  if (!j) throw new Error('The presentation has not been uploaded yet.');
+  const q = new URLSearchParams();
+  if ($('nl').checked) q.set('lang', 'nl');
+  if ($('rsrc').checked) q.set('club', 'rsrc');
+  try { localStorage.setItem('readyup.present.lang', $('nl').checked ? 'nl' : 'en'); } catch {}
+  history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : ''));
+  document.open();
+  document.write(j);
+  document.close();
+}
+
+$('f').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  $('err').style.display = 'none';
+  $('go').disabled = true;
+  $('go').textContent = 'Opening…';
+  try {
+    const s = (await fresh()) || (await auth({ email: $('email').value.trim(), password: $('pw').value }, 'password'));
+    await open(s);
+  } catch (err) { fail(err.message); }
+});
+$('logout').addEventListener('click', (e) => { e.preventDefault(); localStorage.removeItem(SESSION_KEY); $('out').hidden = true; $('email').focus(); });
+
+// Already logged in on this laptop: only the button is needed.
+(async () => {
+  const s = await fresh();
+  if (s) { $('out').hidden = false; $('email').required = false; $('pw').required = false; $('email').closest('form').querySelectorAll('input[type=email],input[type=password],label[for]').forEach((n) => (n.hidden = true)); }
+})();
+})();
+</script>
+</body>
+</html>
