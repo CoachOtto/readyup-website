@@ -13,7 +13,7 @@
 @font-face{font-family:Inter;src:url(/fonts/Inter_400Regular.ttf) format('truetype');font-weight:400;font-display:swap}
 @font-face{font-family:Inter;src:url(/fonts/Inter_600SemiBold.ttf) format('truetype');font-weight:600;font-display:swap}
 *{box-sizing:border-box}
-body{margin:0;background:#F4F4F2;color:#141414;font:16px/1.6 Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+body{margin:0;background:#F4F4F2;color:#141414;font:16px/1.6 Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;min-height:100vh;display:flex;flex-direction:column}
 a{color:#141414}
 header{background:#111;color:#fff}
 .bar{max-width:960px;margin:0 auto;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
@@ -27,7 +27,7 @@ h1,h2{font-family:Barlow,Impact,'Arial Narrow',sans-serif;font-weight:800;text-t
 .hero h1{font-size:clamp(40px,7vw,72px);margin:0 0 16px}
 .hero p{font-size:19px;max-width:620px;color:#D9D9D4;margin:0}
 .gold{color:#D4AF37}
-main{max-width:960px;margin:0 auto;padding:32px 24px 64px}
+main{width:100%;max-width:960px;margin:0 auto;padding:32px 24px 40px;flex:1}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
 .card{background:#fff;border-radius:20px;padding:22px}
 .card h2{font-size:26px;margin:0 0 8px}
@@ -40,7 +40,15 @@ main{max-width:960px;margin:0 auto;padding:32px 24px 64px}
 .note{background:#EEF3FF;border-radius:14px;padding:12px 16px;color:#22356B;font-size:14px;margin:0 0 18px}
 .steps{padding-left:22px}
 .steps li{margin-bottom:8px}
-footer{max-width:960px;margin:0 auto;padding:0 24px 40px;color:#8A8A86;font-size:13px}
+footer{width:100%;max-width:960px;margin:0 auto;padding:0 24px 28px;color:#8A8A86;font-size:13px}
+.cta{margin:0 0 14px;font-size:16px;color:#141414}
+.cta a{color:#141414}
+nav a.login{background:#D4AF37;color:#141414;opacity:1;border-radius:999px;padding:2px 12px}
+nav a.login:hover{text-decoration:none;filter:brightness(1.08)}
+.hero .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-block;border-radius:999px;padding:11px 20px;font-weight:600;text-decoration:none;font-size:15px}
+.btn.gold{background:#D4AF37;color:#141414}
+.btn.ghost{border:1px solid rgba(255,255,255,.4);color:#fff}
 footer a{color:#5C5C5C}
 </style>
 </head>
@@ -48,7 +56,7 @@ footer a{color:#5C5C5C}
 <header>
   <div class="bar">
     <a href="/nl/" aria-label="ReadyUp home"><img src="/logo.png" alt="ReadyUp" width="122" height="30"></a>
-    <nav><a href="/nl/support/">Support</a><a href="/nl/privacy/">Privacy</a><a href="/nl/terms/">Voorwaarden</a><a class="lang" href="/privacy/" hreflang="en" title="English">EN</a></nav>
+    <nav><a href="/nl/support/">Support</a><a href="/nl/privacy/">Privacy</a><a href="/nl/terms/">Voorwaarden</a><a class="login" href="/app/">Inloggen</a><a class="lang" href="/privacy/" hreflang="en" title="English">EN</a></nav>
   </div>
   
 </header>
@@ -78,6 +86,7 @@ footer a{color:#5C5C5C}
 </article>
 </main>
 <footer>
+  
   © 2026 ReadyUp · <a href="/nl/privacy/">Privacybeleid</a> · <a href="/nl/terms/">Gebruiksvoorwaarden</a> · <a href="/nl/club-agreement/">Clubovereenkomst</a> · <a href="/nl/delete-account/">Account verwijderen</a> · <a href="mailto:support@readyup.team">support@readyup.team</a>
 </footer>
 </body>
