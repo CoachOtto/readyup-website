@@ -1,1 +1,5 @@
-<!doctype html><meta charset="utf-8"><title>Not found · ReadyUp</title><meta http-equiv="refresh" content="0; url=/">
+<!doctype html><meta charset="utf-8"><title>ReadyUp</title><script>
+if (location.pathname.startsWith('/app/')) {
+  fetch('/app/index.html').then((r) => r.text()).then((h) => { document.open(); document.write(h); document.close(); });
+} else location.replace('/');
+</script>
