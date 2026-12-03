@@ -61,7 +61,7 @@ footer a{color:#5C5C5C}
   <div class="hero">
   <h1>Iedereen <span class="gold">ready</span>,<br>elke training.</h1>
   <p>ReadyUp is de opkomst-app voor sportteams. Spelers zeggen Ja of Nee met één tik, coaches zien wie er komt en clubs belonen de spelers die er zijn.</p>
-  <div class="actions"><a class="btn gold" href="/app/">Inloggen</a><a class="btn ghost" href="/app/">Clubbeheerders: open het cluboverzicht</a></div>
+  <div class="actions"><a class="btn gold" href="/app/" data-login>Inloggen</a><a class="btn ghost" href="/app/">Clubbeheerders: open het cluboverzicht</a></div>
 </div>
 </header>
 <main>
@@ -76,5 +76,32 @@ footer a{color:#5C5C5C}
   <p class="cta">Interesse voor je club? Mail naar <a href="mailto:support@readyup.team">support@readyup.team</a>.</p>
   © 2026 ReadyUp · <a href="/nl/privacy/">Privacybeleid</a> · <a href="/nl/terms/">Gebruiksvoorwaarden</a> · <a href="/nl/club-agreement/">Clubovereenkomst</a> · <a href="/nl/delete-account/">Account verwijderen</a> · <a href="mailto:support@readyup.team">support@readyup.team</a>
 </footer>
+<script>(() => {
+  try {
+    const s = JSON.parse(localStorage.getItem('sb-bbhygkwphpoxjmnoqdsu-auth-token') || 'null');
+    if (!s || !s.refresh_token) return;
+    const login = document.querySelector('nav a.login');
+    login.textContent = "App";
+    document.querySelectorAll('[data-login]').forEach((a) => (a.textContent = "Open de app"));
+    const uid = s.user && s.user.id, KEY = 'readyup.site.presenter';
+    const show = () => {
+      if (document.querySelector('nav a.present')) return;
+      const a = document.createElement('a');
+      a.className = 'present';
+      a.href = '/present/?lang=nl';
+      a.textContent = "Presenteren";
+      login.before(a);
+    };
+    if (uid && localStorage.getItem(KEY) === uid) show();
+    if (s.expires_at * 1000 < Date.now()) return;
+    fetch('https://bbhygkwphpoxjmnoqdsu.supabase.co/rest/v1/rpc/am_presenter', { method: 'POST', headers: { apikey: 'sb_publishable_5Z0HmsUOBe7eXeJgJlvp6w_GJsGczkt', authorization: 'Bearer ' + s.access_token, 'content-type': 'application/json' }, body: '{}' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((v) => {
+        if (v === true) { localStorage.setItem(KEY, uid); show(); }
+        else if (v === false) { localStorage.removeItem(KEY); const p = document.querySelector('nav a.present'); if (p) p.remove(); }
+      })
+      .catch(() => {});
+  } catch {}
+})();</script>
 </body>
 </html>
