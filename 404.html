@@ -1,5 +1,58 @@
-<!doctype html><meta charset="utf-8"><title>ReadyUp</title><script>
-if (location.pathname.startsWith('/app/')) {
-  fetch('/app/index.html').then((r) => r.text()).then((h) => { document.open(); document.write(h); document.close(); });
-} else location.replace('/');
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReadyUp</title><link rel="icon" href="/favicon.png">
+<style>
+@font-face{font-family:Barlow;src:url(/fonts/BarlowCondensed_800ExtraBold.ttf) format('truetype');font-weight:800;font-display:swap}
+@font-face{font-family:Inter;src:url(/fonts/Inter_400Regular.ttf) format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url(/fonts/Inter_600SemiBold.ttf) format('truetype');font-weight:600;font-display:swap}
+body{margin:0;background:#141414;color:#F2F2EE;font:16px/1.5 Inter,system-ui,sans-serif;display:flex;min-height:100vh;align-items:center;justify-content:center}
+main{max-width:380px;padding:32px 24px}
+h1{font:800 56px/1 Barlow,Impact,sans-serif;text-transform:uppercase;margin:0 0 18px}h1 span{color:#D4AF37}
+p{color:#BDBDB6;margin:0 0 22px}
+a.btn{display:block;text-align:center;padding:15px;border-radius:999px;font-weight:600;text-decoration:none;margin-top:12px}
+a.gold{background:#D4AF37;color:#141414}a.ghost{border:1px solid #4A4A47;color:#F2F2EE}
+small{display:block;color:#8A8A84;margin-top:18px;font-size:13px}
+a:focus-visible{outline:3px solid #D4AF37;outline-offset:3px}
+[hidden]{display:none!important}
+</style>
+<main id="join" hidden>
+  <h1>Ready<span>Up</span></h1>
+  <p id="t-intro">You're invited to join a team on ReadyUp.</p>
+  <a class="btn gold" id="app">Open in the ReadyUp app</a>
+  <a class="btn ghost" id="web">Continue in the browser</a>
+  <small id="t-note">No app? The browser version works the same, and you can install the app later.</small>
+</main>
+<script>
+(function () {
+  var m = location.pathname.match(new RegExp('^/join/([0-9A-Za-z-]{4,40})/?$'));
+  if (location.pathname.indexOf('/app/') === 0) {
+    fetch('/app/index.html').then(function (r) { return r.text(); }).then(function (h) { document.open(); document.write(h); document.close(); });
+    return;
+  }
+  if (!m) { location.replace('/'); return; }
+  var code = m[1].toUpperCase().replace(/[^0-9A-Z]/g, '');
+  var web = '/app/join/' + code;
+  var ua = navigator.userAgent;
+  var android = /Android/i.test(ua), ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && 'ontouchend' in document);
+  if (!android && !ios) { location.replace(web); return; }
+  if ((navigator.language || '').toLowerCase().indexOf('nl') === 0) {
+    document.documentElement.lang = 'nl';
+    document.getElementById('t-intro').textContent = 'Je bent uitgenodigd voor een team op ReadyUp.';
+    document.getElementById('app').textContent = 'Openen in de ReadyUp-app';
+    document.getElementById('web').textContent = 'Verder in de browser';
+    document.getElementById('t-note').textContent = 'Geen app? De browserversie werkt hetzelfde, en je kunt de app later installeren.';
+  }
+  var appLink = document.getElementById('app');
+  var webLink = document.getElementById('web');
+  webLink.href = web;
+  if (android) {
+    appLink.href = 'intent://join/' + code + '#Intent;scheme=readyup;package=team.readyup.app;S.browser_fallback_url=' + encodeURIComponent(location.origin + web) + ';end';
+  } else {
+    appLink.href = 'readyup://join/' + code;
+    // No app installed: the page is still showing after a moment, so go on in the browser.
+    appLink.addEventListener('click', function () {
+      setTimeout(function () { if (!document.hidden) location.href = web; }, 1600);
+    });
+  }
+  document.getElementById('join').hidden = false;
+})();
 </script>
