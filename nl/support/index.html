@@ -5,33 +5,54 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Support · ReadyUp</title>
 <meta name="description" content="Hulp bij ReadyUp: lid worden van een team, inloggen, meldingen en je account.">
-<link rel="icon" href="/favicon.png">
+<link rel="canonical" href="https://readyup.team/nl/support/">
 <link rel="alternate" hreflang="en" href="https://readyup.team/support/">
 <link rel="alternate" hreflang="nl" href="https://readyup.team/nl/support/">
+<link rel="alternate" hreflang="x-default" href="https://readyup.team/support/">
+<link rel="icon" href="/favicon.png">
+<link rel="preload" href="/fonts/Inter_400Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/BarlowCondensed_800ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ReadyUp">
+<meta property="og:title" content="Support · ReadyUp">
+<meta property="og:description" content="Hulp bij ReadyUp: lid worden van een team, inloggen, meldingen en je account.">
+<meta property="og:url" content="https://readyup.team/nl/support/">
+<meta property="og:image" content="https://readyup.team/og-nl.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:locale:alternate" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
 <style>
-@font-face{font-family:Barlow;src:url(/fonts/BarlowCondensed_800ExtraBold.ttf) format('truetype');font-weight:800;font-display:swap}
-@font-face{font-family:Inter;src:url(/fonts/Inter_400Regular.ttf) format('truetype');font-weight:400;font-display:swap}
-@font-face{font-family:Inter;src:url(/fonts/Inter_600SemiBold.ttf) format('truetype');font-weight:600;font-display:swap}
+@font-face{font-family:Barlow;src:url(/fonts/BarlowCondensed_800ExtraBold.woff2) format('woff2');font-weight:800;font-display:swap}
+@font-face{font-family:Inter;src:url(/fonts/Inter_400Regular.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url(/fonts/Inter_600SemiBold.woff2) format('woff2');font-weight:600;font-display:swap}
 *{box-sizing:border-box}
 body{margin:0;background:#F4F4F2;color:#141414;font:16px/1.6 Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;min-height:100vh;display:flex;flex-direction:column}
 a{color:#141414}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #D4AF37;outline-offset:2px}
 header{background:#111;color:#fff}
-.bar{max-width:960px;margin:0 auto;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.bar{max-width:960px;margin:0 auto;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .bar img{height:30px;width:auto;display:block}
 .lang{border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:2px 10px;font-size:12px!important;letter-spacing:.5px}
-nav{display:flex;gap:18px;flex-wrap:wrap}
+nav{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
 nav a{color:#fff;opacity:.85;text-decoration:none;font-weight:600;font-size:14px}
 nav a:hover{opacity:1;text-decoration:underline}
+nav a[aria-current]{opacity:1;color:#D4AF37}
 .hero{max-width:960px;margin:0 auto;padding:40px 24px 56px}
-h1,h2{font-family:Barlow,Impact,'Arial Narrow',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.5px;line-height:1.05}
+h1,h2,h3{font-family:Barlow,Impact,'Arial Narrow',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.5px;line-height:1.05}
 .hero h1{font-size:clamp(40px,7vw,72px);margin:0 0 16px}
-.hero p{font-size:19px;max-width:620px;color:#D9D9D4;margin:0}
+.hero p{font-size:19px;max-width:640px;color:#D9D9D4;margin:0}
 .gold{color:#D4AF37}
 main{width:100%;max-width:960px;margin:0 auto;padding:32px 24px 40px;flex:1}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
 .card{background:#fff;border-radius:20px;padding:22px}
-.card h2{font-size:26px;margin:0 0 8px}
+.card h2,.card h3{font-size:26px;margin:0 0 8px}
 .card p{margin:0;color:#3D3D3D}
+.card .more{display:inline-block;margin-top:10px;font-weight:600}
+section{margin:48px 0 0}
+section>h2{font-size:clamp(30px,4.5vw,44px);margin:0 0 10px}
+section>.intro{max-width:680px;color:#3D3D3D;margin:0 0 20px;font-size:17px}
 .doc{background:#fff;border-radius:20px;padding:28px;max-width:760px}
 .doc h1{font-size:44px;margin:0 0 6px}
 .doc .lead{color:#5C5C5C;margin:0 0 18px}
@@ -39,34 +60,99 @@ main{width:100%;max-width:960px;margin:0 auto;padding:32px 24px 40px;flex:1}
 .doc p{margin:0 0 10px;color:#2B2B2B}
 .doc ul{margin:0 0 12px;padding-left:22px;color:#2B2B2B}
 .doc li{margin:0 0 6px}
+.list{background:#fff;border-radius:20px;padding:22px 26px;margin:0;max-width:760px}
+.list li{margin:0 0 10px;padding-left:4px}
+.list li:last-child{margin:0}
 .note{background:#EEF3FF;border-radius:14px;padding:12px 16px;color:#22356B;font-size:14px;margin:0 0 18px}
 .steps{padding-left:22px}
 .steps li{margin-bottom:8px}
 footer{width:100%;max-width:960px;margin:0 auto;padding:0 24px 28px;color:#8A8A86;font-size:13px}
-.cta{margin:0 0 14px;font-size:16px;color:#141414}
-.cta a{color:#141414}
+footer a{color:#5C5C5C}
+footer .company{margin:6px 0 0}
 nav a.login{background:#D4AF37;color:#141414;opacity:1;border-radius:999px;padding:2px 12px}
 nav a.login:hover{text-decoration:none;filter:brightness(1.08)}
 .hero .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
-.btn{display:inline-block;border-radius:999px;padding:11px 20px;font-weight:600;text-decoration:none;font-size:15px}
+.btn{display:inline-block;border-radius:999px;padding:11px 20px;font-weight:600;text-decoration:none;font-size:15px;border:0;cursor:pointer;font-family:inherit}
 .btn.gold{background:#D4AF37;color:#141414}
+.btn.gold:hover{filter:brightness(1.06)}
 .btn.ghost{border:1px solid rgba(255,255,255,.4);color:#fff}
-footer a{color:#5C5C5C}
-footer .company{margin:6px 0 0}
+.btn.big{padding:16px 30px;font-size:18px}
+.ask{background:#111;color:#F2F2EE;border-radius:24px;padding:32px;margin:48px 0 0;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.ask h2{font-size:clamp(30px,4.5vw,44px);margin:0 0 6px}
+.ask p{margin:0;color:#BDBDB6;max-width:520px}
+.page-title{font-size:clamp(40px,6vw,60px);margin:0 0 10px}
+.lead{font-size:18px;max-width:680px;color:#3D3D3D;margin:0}
+/* calculator */
+.calc{background:#111;color:#F2F2EE;border-radius:24px;padding:28px;display:grid;grid-template-columns:minmax(260px,380px) 1fr;gap:36px}
+@media (max-width:720px){.calc{grid-template-columns:1fr}}
+.field{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid rgba(242,242,238,.14)}
+.field label{font-size:15px}
+.field .in{display:flex;align-items:center;gap:6px;font-weight:600}
+.field input[type=number]{width:84px;background:#1C1C1B;color:#F2F2EE;border:1px solid #3A3A38;border-radius:10px;padding:6px 8px;text-align:right;font:600 16px Inter,system-ui,sans-serif}
+.field input[type=range]{width:110px;accent-color:#D4AF37}
+.tier{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.tier label{display:flex;align-items:center;gap:6px;font-size:14px;color:#BDBDB6;cursor:pointer}
+.tier input{accent-color:#D4AF37}
+.result .cap{color:#BDBDB6}
+.result .big{font:800 clamp(64px,12vw,120px)/.95 Barlow,Impact,sans-serif;color:#D4AF37;margin:6px 0 10px}
+.result .small{font-size:14px;color:#BDBDB6;line-height:1.6}
+.result .reward{margin-top:16px;font-size:17px}
+.result .reward b{color:#D4AF37;font-weight:600}
+.calc-note{font-size:13px;color:#6B6B67;margin:10px 0 0;max-width:760px}
+/* pricing */
+.price{font:800 54px/1 Barlow,Impact,sans-serif;margin:4px 0 10px}
+.price small{font:600 15px Inter,system-ui,sans-serif;color:#5C5C5C;text-transform:none;letter-spacing:0}
+.card ul{margin:10px 0 0;padding-left:20px;color:#3D3D3D}
+.card li{margin:0 0 4px}
+.example{background:#fff;border-radius:20px;padding:22px 26px;max-width:520px}
+.example table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.example td{padding:8px 0;border-bottom:1px solid #ECECE9}
+.example td:last-child{text-align:right;font-weight:600}
+.example tr:last-child td{border-bottom:0;font-size:18px}
+/* sports */
+.picker{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.picker button,.forms button{border:1px solid #D6D6D2;background:#fff;color:#141414;border-radius:999px;padding:8px 14px;font:600 14px Inter,system-ui,sans-serif;cursor:pointer}
+.picker button[aria-pressed=true],.forms button[aria-pressed=true]{background:#111;color:#fff;border-color:#111}
+.sport{display:grid;grid-template-columns:minmax(260px,360px) 1fr;gap:28px;align-items:start}
+.sport .field-col{grid-column:1;grid-row:1}
+.sport .about{grid-column:2;grid-row:1}
+@media (max-width:720px){.sport{grid-template-columns:1fr;gap:12px}.sport .field-col,.sport .about{grid-column:1;grid-row:auto}}
+.sport h2{font-size:38px;margin:0 0 8px}
+.forms{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.pitch{position:relative;width:100%;aspect-ratio:100/155;border-radius:18px;overflow:hidden;background:#2E7D3E}
+.pitch svg{position:absolute;inset:0;width:100%;height:100%}
+.tok{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;width:84px;pointer-events:none}
+.tok b{width:30px;height:30px;border-radius:50%;background:#111;border:2px solid #fff;color:#D4AF37;font:800 15px/26px Barlow,Impact,sans-serif;text-align:center}
+.tok span{margin-top:2px;font-size:10.5px;line-height:1.2;color:#fff;text-align:center;text-shadow:0 1px 2px rgba(0,0,0,.8)}
+.bench{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.bench span{background:#fff;border-radius:999px;padding:4px 10px;font-size:13px}
+.bench span b:not(:only-child){margin-right:6px}
+.sport .facts{color:#5C5C5C;font-size:14px;margin:6px 0 0}
+/* contact */
+form.contact{background:#fff;border-radius:20px;padding:26px;max-width:620px;display:grid;gap:14px}
+form.contact label{display:grid;gap:6px;font-weight:600;font-size:14px}
+form.contact input,form.contact select,form.contact textarea{font:16px Inter,system-ui,sans-serif;padding:11px 12px;border:1px solid #CFCFCB;border-radius:12px;background:#FAFAF8;color:#141414}
+form.contact textarea{min-height:150px;resize:vertical}
+form.contact .hp{position:absolute;left:-9999px}
+form.contact .small{font-size:13px;color:#6B6B67;margin:0}
+.msg{border-radius:12px;padding:12px 16px;margin:0}
+.msg.ok{background:#E8F5EC;color:#17612F}
+.msg.err{background:#FDECEA;color:#8E1F14}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
 <header>
   <div class="bar">
     <a href="/nl/" aria-label="ReadyUp home"><img src="/logo.png" alt="ReadyUp" width="122" height="30"></a>
-    <nav><a href="/nl/support/">Support</a><a href="/nl/privacy/">Privacy</a><a href="/nl/terms/">Voorwaarden</a><a class="login" href="/app/">Inloggen</a><a class="lang" href="/support/" hreflang="en" title="English">EN</a></nav>
+    <nav><a href="/nl/voor-clubs/">Voor clubs</a><a href="/nl/sporten/">Sporten</a><a href="/nl/prijzen/">Prijzen</a><a href="/nl/support/" aria-current="page">Support</a><a class="login" href="/app/">Inloggen</a><a class="lang" href="/support/" hreflang="en" title="English">EN</a></nav>
   </div>
   
 </header>
 <main>
 <article class="doc">
 <h1>Support</h1>
-<p class="lead">Vragen of problemen? Mail naar <a href="mailto:support@readyup.team">support@readyup.team</a>, dan reageren we meestal binnen twee werkdagen.</p>
+<p class="lead">Vragen of problemen? Mail naar <a href="mailto:support@readyup.team">support@readyup.team</a> of gebruik het <a href="/nl/contact/">contactformulier</a>, dan reageren we meestal binnen twee werkdagen.</p>
 <h2>Lid worden van je team</h2>
 <p>Vraag je coach of teammanager om de teamcode of QR-code. Tik in de app op “Word lid van een team” en scan of typ de code. Spelers onder de 16 worden lid met een ouder: die koppelt ze onder Profiel → Gezin.</p>
 <h2>Inloggen</h2>
@@ -82,8 +168,7 @@ footer .company{margin:6px 0 0}
 </article>
 </main>
 <footer>
-  
-  © 2026 ReadyUp · <a href="/nl/privacy/">Privacybeleid</a> · <a href="/nl/terms/">Gebruiksvoorwaarden</a> · <a href="/nl/club-agreement/">Clubovereenkomst</a> · <a href="/nl/delete-account/">Account verwijderen</a> · <a href="mailto:support@readyup.team">support@readyup.team</a>
+  © 2026 ReadyUp · <a href="/nl/contact/">Contact</a> · <a href="/nl/privacy/">Privacybeleid</a> · <a href="/nl/terms/">Gebruiksvoorwaarden</a> · <a href="/nl/club-agreement/">Clubovereenkomst</a> · <a href="/nl/delete-account/">Account verwijderen</a> · <a href="mailto:support@readyup.team">support@readyup.team</a>
   <p class="company">ReadyUp v.o.f. · KvK 42241916 · Nieuwemeerdijk 268, 1171 NR Badhoevedorp, Nederland</p>
 </footer>
 <script>(() => {
