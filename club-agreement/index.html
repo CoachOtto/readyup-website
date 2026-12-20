@@ -155,6 +155,54 @@ form.contact .small{font-size:13px;color:#6B6B67;margin:0}
 .msg.ok{background:#E8F5EC;color:#17612F}
 .msg.err{background:#FDECEA;color:#8E1F14}
 [hidden]{display:none!important}
+/* home: one idea per screen */
+.home-hero{text-align:center;padding-bottom:0}
+.home-hero h1{font-size:clamp(56px,9vw,112px);line-height:.92}
+.home-hero p{margin:0 auto;font-size:21px}
+.home-hero .actions{justify-content:center}
+.stage{position:relative;max-width:880px;aspect-ratio:16/9;margin:44px auto -170px;border-radius:26px;background:#1E1E1D;border:1px solid #333331;box-shadow:0 30px 60px rgba(0,0,0,.28);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.stage::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 18%,rgba(255,255,255,.035) 18% 18.4%)}
+.phone{position:relative;color:#141414;width:min(290px,62%);border-radius:30px;background:#F4F4F2;border:6px solid #0B0B0B;overflow:hidden;text-align:left}
+.phone-head{background:#D4AF37;color:#141414;padding:18px 16px 16px;display:flex;flex-direction:column;gap:6px}
+.ph-team{font-size:12px;font-weight:600;opacity:.8}
+.ph-greet{font:800 26px/1 Barlow,Impact,sans-serif;text-transform:uppercase}
+.phone-card{background:#fff;margin:12px;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.ph-eyebrow{font-size:11px;color:#6B6B67}
+.ph-title{font:800 20px/1 Barlow,Impact,sans-serif;text-transform:uppercase}
+.ph-answers{display:flex;gap:8px;margin-top:6px}
+.ph-answers span{flex:1;border-radius:12px;padding:10px 6px;text-align:center;font-size:13px;font-weight:600;color:#fff}
+.ph-answers .yes{background:#1B7A3A}.ph-answers .no{background:#141414}
+.home{padding-top:230px;display:flex;flex-direction:column;gap:120px}
+.home .idea{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:64px;align-items:center;margin:0}
+.home .idea.flip>div:first-child{order:2}
+.home .idea h2{font-size:clamp(46px,6vw,76px);line-height:.95;margin:0 0 14px}
+.home .idea p{font-size:18px;color:#5C5C5C;max-width:420px;margin:0 0 12px}
+.home .more{font-weight:600}
+.home .visual{display:flex;flex-direction:column;align-items:center;gap:14px}
+.push-note{background:#fff;color:#141414;border-radius:18px;padding:16px 18px;display:flex;gap:12px;align-items:flex-start;max-width:360px;box-shadow:0 10px 30px rgba(0,0,0,.06);font-size:14px}
+.push-note svg{flex:none;color:#D4AF37;margin-top:2px}
+.tally{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;justify-content:center;font-size:16px;font-weight:600}
+.big-yes{font:800 64px/1 Barlow,Impact,sans-serif;color:#1B7A3A}
+.tally .dim{color:#6B6B67;font-weight:400}
+.pitch.mini{width:240px}
+.pitch.mini .tok{position:absolute;inset:0;width:auto;transform:none}
+.ranking{background:#fff;border-radius:22px;padding:10px 24px;width:min(360px,100%)}
+.ranking div{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #ECECE9;font-size:16px}
+.ranking div:last-child{border-bottom:0}
+.ranking span b{display:inline-block;width:24px}
+.ranking .first{color:#7A5F00}
+.switch{text-align:center;color:#5C5C5C;max-width:640px;margin:-40px auto 0}
+.home .ask{margin-top:-56px}
+@media (max-width:720px){
+  .stage{margin:32px -4px -70px;border-radius:18px;aspect-ratio:1/1}
+  .phone{width:72%}
+  .ph-answers span{font-size:12px;padding:9px 4px}
+  .home{padding-top:120px;gap:80px}
+  .home .idea{grid-template-columns:1fr;gap:24px}
+  .home .idea.flip>div:first-child{order:0}
+  .switch{margin-top:-20px}
+  .home .ask{margin-top:-40px}
+}
 </style>
 </head>
 <body>
