@@ -57,6 +57,23 @@ main{width:100%;max-width:1180px;margin:0 auto;padding:40px 40px 48px;flex:1}
 @media (max-width:960px){.cards.c3,.cards.c4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:600px){.cards.c2,.cards.c3,.cards.c4{grid-template-columns:1fr}}
 .card{background:#fff;border-radius:20px;padding:22px}
+.clubs-hero p{max-width:820px}
+.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:960px){.feats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.feats{grid-template-columns:1fr}}
+.feat{position:relative;aspect-ratio:1;border-radius:20px;overflow:hidden;background:#1E1E1D;outline:none}
+.feat img{position:absolute;left:0;top:0;width:100%;height:116%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.feat-panel{position:absolute;left:0;right:0;bottom:0;background:#fff;padding:16px 22px 18px}
+.feat-panel h3{font-size:26px;line-height:1;margin:0;color:#141414}
+.feat-more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.2,.8,.2,1)}
+.feat-more>div{overflow:hidden}
+.feat-more p{margin:8px 0 0;font-size:15px;line-height:1.5;color:#3D3D3D}
+.feat-more .more{display:inline-block;margin-top:6px;font-weight:600;font-size:15px}
+.feat:hover img,.feat:focus-within img,.feat.open img{transform:translateY(-12%)}
+.feat:hover .feat-more,.feat:focus-within .feat-more,.feat.open .feat-more{grid-template-rows:1fr}
+.feat:focus-visible{box-shadow:0 0 0 3px #D4AF37}
+@media (hover:none){.feat{cursor:pointer}}
+@media (prefers-reduced-motion:reduce){.feat img,.feat-more{transition:none}}
 .card h2,.card h3{font-size:26px;margin:0 0 8px}
 .card p{margin:0;color:#3D3D3D}
 .card .more{display:inline-block;margin-top:10px;font-weight:600}
@@ -265,14 +282,32 @@ form.contact .small{font-size:13px;color:#6B6B67;margin:0}
     <nav class="links" aria-label="Hoofdmenu"><a href="/nl/voor-clubs/" aria-current="page">Voor clubs</a><a href="/nl/sporten/">Sporten</a><a href="/nl/prijzen/">Prijzen</a><a href="/nl/support/">Support</a></nav>
     <div class="acts"><a class="login" href="/app/">Inloggen</a><a class="lang" href="/for-clubs/" hreflang="en" title="English">EN</a></div>
   </div>
-  <div class="hero"><h1>Er zijn moet <span class="gold">normaal</span> zijn</h1>
-  <p>ReadyUp is de team-app die er zijn de norm maakt. Spelers reageren met één tik, coaches weten altijd wie er komt, en de club regelt zichzelf.</p>
+  <div class="hero clubs-hero"><h1>Er zijn moet <span class="gold">normaal</span> zijn</h1>
+  <p>ReadyUp is de team-app die er zijn de norm maakt. Spelers reageren met één tik, coaches weten altijd wie er komt, en iedereen houdt zich aan de afspraak.</p>
   <div class="actions"><a class="btn gold magnetic" href="/nl/contact/">Neem contact op</a><a class="btn ghost" href="/nl/prijzen/">Prijzen</a></div></div>
 </header>
 <main>
 <section style="margin-top:0">
   <h2>Wat je club krijgt</h2>
-  <div class="cards c3"><div class="card"><h3>Het seizoen plannen</h3><p>Wekelijkse trainingen voor het hele seizoen in één keer. Wedstrijden komen rechtstreeks uit de agenda van je bond, dus niemand hoeft ze over te typen.</p></div><div class="card"><h3>Weten wie er komt</h3><p>Spelers zeggen Ja of Nee met één tik. Herinneringen doen het najagen, zodat coaches dat niet hoeven. Coaches zien de redenen; teamgenoten zien alleen wie er komt.</p></div><div class="card"><h3>Opstellingen in minuten</h3><p>Kies een opstelling voor je sport en ReadyUp vult die met de spelers die Ja zeiden, op positie en opkomst. Pas aan en publiceer naar het team.</p><a class="more" href="/nl/sporten/">Bekijk per sport</a></div><div class="card"><h3>Beloon wie er is</h3><p>Ranglijsten, reeksen en maandbeloningen voor de spelers die er zijn. Een club kan zelfs de contributie betalen van wie het vaakst komt.</p></div><div class="card"><h3>Eén overzicht voor het bestuur</h3><p>De opkomst van alle teams van de club op één scherm, op een laptop of telefoon.</p></div><div class="card"><h3>Voor elke leeftijd</h3><p>Spelers onder de 16 doen mee via een ouder. Alleen volwassen spelers kunnen ooit kosten krijgen. In het Nederlands en Engels.</p></div></div>
+  <div class="feats"><article class="feat" tabindex="0">
+    <img src="/img/features/schedule.jpg" alt="" width="800" height="800" loading="lazy" decoding="async">
+    <div class="feat-panel"><h3>Wedstrijdschema's importeren</h3><div class="feat-more"><div><p>Wedstrijden komen rechtstreeks uit de agenda van je bond. Alle trainingen van het seizoen plan je in één keer.</p></div></div></div>
+  </article><article class="feat" tabindex="0">
+    <img src="/img/features/teamsheets.jpg" alt="" width="800" height="800" loading="lazy" decoding="async">
+    <div class="feat-panel"><h3>Opstellingen maken</h3><div class="feat-more"><div><p>Kies een opstelling voor je sport. ReadyUp vult die met de spelers die Ja zeiden; jij past aan en publiceert naar het team.</p><a class="more" href="/nl/sporten/">Bekijk per sport</a></div></div></div>
+  </article><article class="feat" tabindex="0">
+    <img src="/img/features/rewards.jpg" alt="" width="800" height="800" loading="lazy" decoding="async">
+    <div class="feat-panel"><h3>Opkomst belonen</h3><div class="feat-more"><div><p>Ranglijsten, reeksen en maandbeloningen voor wie er is. Een club kan zelfs de contributie betalen van wie het vaakst komt.</p></div></div></div>
+  </article><article class="feat" tabindex="0">
+    <img src="/img/features/accountable.jpg" alt="" width="800" height="800" loading="lazy" decoding="async">
+    <div class="feat-panel"><h3>Afspraak is afspraak</h3><div class="feat-more"><div><p>Ja of Nee met één tik, en herinneringen doen het najagen. De club kan een klein bedrag rekenen voor te laat afmelden of niet komen.</p></div></div></div>
+  </article><article class="feat" tabindex="0">
+    <img src="/img/features/overview.jpg" alt="" width="800" height="800" loading="lazy" decoding="async">
+    <div class="feat-panel"><h3>Overzicht en statistieken</h3><div class="feat-more"><div><p>De opkomst van alle teams op één scherm, op laptop of telefoon. Coaches zien ook waarom iemand niet kan.</p></div></div></div>
+  </article><article class="feat" tabindex="0">
+    <img src="/img/features/ages.jpg" alt="" width="800" height="800" loading="lazy" decoding="async">
+    <div class="feat-panel"><h3>Voor elke leeftijd</h3><div class="feat-more"><div><p>Spelers onder de 16 doen mee via een ouder, en alleen volwassenen kunnen ooit kosten krijgen. In het Nederlands en Engels.</p></div></div></div>
+  </article></div>
 </section>
 <section id="calculator">
   <h2>Of ze komen, of de club wordt betaald</h2>
@@ -409,18 +444,32 @@ form.contact .small{font-size:13px;color:#6B6B67;margin:0}
   const btn = document.querySelector('.sound-btn');
   const video = document.querySelector('.setup-video');
   if (!btn || !video) return;
+  let wanted = false;
   const set = (on) => {
     video.muted = !on;
     if (on) { video.volume = 0.45; video.play().catch(() => {}); }
     btn.setAttribute('aria-pressed', on ? 'true' : 'false');
     btn.textContent = on ? btn.dataset.on : btn.dataset.off;
   };
-  btn.addEventListener('click', () => set(video.muted));
+  btn.addEventListener('click', () => { wanted = video.muted; set(wanted); });
+  // scrolled away: quiet; scrolled back: the sound comes back if they had it on
   if ('IntersectionObserver' in window) {
     new IntersectionObserver((entries) => {
-      for (const e of entries) if (!e.isIntersecting && !video.muted) set(false);
+      for (const e of entries) {
+        if (!e.isIntersecting && !video.muted) set(false);
+        else if (e.isIntersecting && wanted && video.muted) set(true);
+      }
     }, { threshold: 0.4 }).observe(video);
   }
+})();
+(() => {
+  if (matchMedia('(hover: hover)').matches) return;
+  document.querySelectorAll('.feat').forEach((card) => card.addEventListener('click', (e) => {
+    if (e.target.closest('a')) return;
+    const open = !card.classList.contains('open');
+    document.querySelectorAll('.feat.open').forEach((c) => c.classList.remove('open'));
+    card.classList.toggle('open', open);
+  }));
 })();</script>
 </body>
 </html>
