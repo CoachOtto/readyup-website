@@ -241,7 +241,14 @@ form.contact .small{font-size:13px;color:#6B6B67;margin:0}
 .rates>div{background:#fff;border-radius:18px;padding:16px 20px;display:flex;align-items:center;gap:18px}
 .rate{font:800 40px/1 Barlow,Impact,sans-serif;min-width:92px}
 /* club setup video */
-.setup{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:48px;align-items:center}
+.setup{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:48px;align-items:start}
+.setup-text h2{font-size:clamp(30px,4.5vw,44px);margin:0 0 10px}
+.list.steps{padding:28px 30px 28px 44px}
+.list.steps li{margin:0 0 18px;padding-left:6px}
+.list.steps li:last-child{margin:0}
+.setup-privacy{margin-top:64px}
+.setup-privacy .intro{max-width:760px}
+.setup .vphone{margin-top:8px}
 @media (max-width:720px){.setup{grid-template-columns:1fr}}
 .vphone{width:290px;aspect-ratio:9/19;border-radius:36px;background:#0B0B0B;padding:9px;justify-self:center;box-shadow:0 24px 48px rgba(0,0,0,.18)}
 .vscreen{width:100%;height:100%;border-radius:28px;overflow:hidden;background:#F4F4F2;display:flex;flex-direction:column}
@@ -339,23 +346,25 @@ form.contact .small{font-size:13px;color:#6B6B67;margin:0}
 </section>
 <section>
   <h2>De regels en het geld van je club</h2>
-  <ul class="list"><li>De club bepaalt óf ze kosten rekent en hoeveel, volgens haar eigen regels (bijvoorbeeld de statuten of het huishoudelijk reglement).</li><li>Spelers zien elke prijs voordat ze reageren. Een nieuwe prijs geldt alleen voor latere activiteiten.</li><li>Op tijd afmelden, te laat afmelden, niet reageren en niet komen kunnen elk een eigen prijs hebben, of geen. Gratis missers (jokers) en een maandmaximum kunnen ook.</li><li>Blessures en afgelaste activiteiten zijn altijd gratis. Alleen volwassen spelers die hun bank hebben gekoppeld kunnen kosten krijgen, en nieuwe spelers krijgen eerst een gewenningsperiode.</li><li>Bezwaar maken gaat in de app; de club beslist, binnen de termijn die ze zelf instelt.</li><li>Het geld gaat naar de eigen Mollie-rekening van de club. ReadyUp houdt nooit geld van de club vast. Geen losse boetepot-app of Tikkies meer.</li></ul>
+  <ul class="list"><li>De club bepaalt óf ze kosten rekent en hoeveel, volgens haar eigen regels (bijvoorbeeld de statuten of het huishoudelijk reglement).</li><li>Spelers zien elke prijs voordat ze reageren. Een nieuwe prijs geldt alleen voor latere activiteiten.</li><li>Op tijd afmelden, te laat afmelden, niet reageren en niet komen kunnen elk een eigen prijs hebben, of geen. Gratis missers (jokers) en een maandmaximum kunnen ook toegevoegd worden.</li><li>Blessures en afgelaste activiteiten zijn altijd gratis. Alleen volwassen spelers die hun bank hebben gekoppeld kunnen kosten krijgen, en nieuwe spelers krijgen eerst een gewenningsperiode.</li><li>Bezwaar maken gaat in de app; de club beslist, binnen de termijn die ze zelf instelt.</li><li>Het geld gaat naar de eigen Mollie-rekening van de club. ReadyUp houdt nooit geld van de club vast. Geen losse boetepot-app of Tikkies meer.</li></ul>
   <p class="calc-note"><a href="/nl/prijzen/">Wat ReadyUp hiervoor rekent</a></p>
 </section>
 <section>
-  <h2>Opzetten</h2>
   <div class="setup">
-    <ol class="list"><li><b>Maak de club aan:</b> naam, kleuren, logo en teams. Dat kost een paar minuten.</li><li><b>Nodig spelers uit</b> met één link of QR-code per team. Ze gebruiken de app of de browserversie.</li><li><b>Zet het seizoen erin:</b> alle trainingen in één keer, wedstrijden uit de agenda van je bond.</li><li><b>Optioneel: start betalingen.</b> Ongeveer 2 minuten in ReadyUp; daarna controleert Mollie de club in een paar werkdagen. Al het andere werkt intussen gewoon.</li></ol>
+    <div class="setup-text">
+      <h2>Opzetten</h2>
+      <ol class="list steps"><li><b>Maak de club aan:</b> naam, kleuren, logo en teams. Dat kost een paar minuten.</li><li><b>Nodig spelers uit</b> met één link of QR-code per team. Ze gebruiken de app of de browserversie.</li><li><b>Zet het seizoen erin:</b> alle trainingen in één keer, wedstrijden uit de agenda van je bond.</li><li><b>Optioneel: start betalingen.</b> Ongeveer 2 minuten in ReadyUp; daarna controleert Mollie de club in een paar werkdagen. Al het andere werkt intussen gewoon.</li></ol>
+      <div class="setup-privacy">
+        <h2>Privacy</h2>
+      <p class="intro">Teamgenoten zien alleen wie er komt. Redenen en blessures zijn voor de coaches. Bankgegevens blijven bij Mollie; ReadyUp laat alleen de laatste vier cijfers zien, zodat spelers weten welke rekening gekoppeld is. <a href="/nl/privacy/">Lees ons privacybeleid</a>.</p>
+      </div>
+    </div>
     <!-- How setting up looks in the app: club, teams, invite, trainings (13 s loop, no sound). -->
     <div class="vphone"><div class="vscreen">
       <video class="setup-video" src="/video/readyup-club-setup-nl.mp4" poster="/video/readyup-club-setup-nl.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Video: een club aanmaken, teams maken, spelers uitnodigen en trainingen plannen in de app"></video>
       <button type="button" class="sound-btn" aria-pressed="false" data-on="Geluid uit" data-off="Geluid aan">Geluid aan</button>
     </div></div>
   </div>
-</section>
-<section>
-  <h2>Privacy</h2>
-  <p class="intro">Teamgenoten zien alleen wie er komt. Redenen en blessures zijn voor de coaches. Bankgegevens blijven bij Mollie; ReadyUp laat alleen de laatste vier cijfers zien, zodat spelers weten welke rekening gekoppeld is. <a href="/nl/privacy/">Lees ons privacybeleid</a>.</p>
 </section>
 <section>
   <h2>Als er iets misgaat</h2>

@@ -241,7 +241,14 @@ form.contact .small{font-size:13px;color:#6B6B67;margin:0}
 .rates>div{background:#fff;border-radius:18px;padding:16px 20px;display:flex;align-items:center;gap:18px}
 .rate{font:800 40px/1 Barlow,Impact,sans-serif;min-width:92px}
 /* club setup video */
-.setup{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:48px;align-items:center}
+.setup{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:48px;align-items:start}
+.setup-text h2{font-size:clamp(30px,4.5vw,44px);margin:0 0 10px}
+.list.steps{padding:28px 30px 28px 44px}
+.list.steps li{margin:0 0 18px;padding-left:6px}
+.list.steps li:last-child{margin:0}
+.setup-privacy{margin-top:64px}
+.setup-privacy .intro{max-width:760px}
+.setup .vphone{margin-top:8px}
 @media (max-width:720px){.setup{grid-template-columns:1fr}}
 .vphone{width:290px;aspect-ratio:9/19;border-radius:36px;background:#0B0B0B;padding:9px;justify-self:center;box-shadow:0 24px 48px rgba(0,0,0,.18)}
 .vscreen{width:100%;height:100%;border-radius:28px;overflow:hidden;background:#F4F4F2;display:flex;flex-direction:column}
@@ -343,19 +350,21 @@ form.contact .small{font-size:13px;color:#6B6B67;margin:0}
   <p class="calc-note"><a href="/pricing/">What ReadyUp charges for this</a></p>
 </section>
 <section>
-  <h2>Setting up</h2>
   <div class="setup">
-    <ol class="list"><li><b>Create the club:</b> name, colours, logo and teams. It takes a few minutes.</li><li><b>Invite players</b> with one link or QR code per team. They use the app or the browser version.</li><li><b>Add the season:</b> all trainings at once, matches from your federation's calendar.</li><li><b>Optional: start payments.</b> About 2 minutes in ReadyUp; Mollie then checks the club in a few working days. Everything else works in the meantime.</li></ol>
+    <div class="setup-text">
+      <h2>Setting up</h2>
+      <ol class="list steps"><li><b>Create the club:</b> name, colours, logo and teams. It takes a few minutes.</li><li><b>Invite players</b> with one link or QR code per team. They use the app or the browser version.</li><li><b>Add the season:</b> all trainings at once, matches from your federation's calendar.</li><li><b>Optional: start payments.</b> About 2 minutes in ReadyUp; Mollie then checks the club in a few working days. Everything else works in the meantime.</li></ol>
+      <div class="setup-privacy">
+        <h2>Privacy</h2>
+      <p class="intro">Teammates only see who is coming. Reasons and injuries are for the coaches. Bank details stay with Mollie; ReadyUp only shows the last four digits, so players know which account is linked. <a href="/privacy/">Read our privacy policy</a>.</p>
+      </div>
+    </div>
     <!-- How setting up looks in the app: club, teams, invite, trainings (13 s loop, no sound). -->
     <div class="vphone"><div class="vscreen">
       <video class="setup-video" src="/video/readyup-club-setup-en.mp4" poster="/video/readyup-club-setup-en.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Video: creating a club, making the teams, inviting players and planning trainings in the app"></video>
       <button type="button" class="sound-btn" aria-pressed="false" data-on="Sound off" data-off="Sound on">Sound on</button>
     </div></div>
   </div>
-</section>
-<section>
-  <h2>Privacy</h2>
-  <p class="intro">Teammates only see who is coming. Reasons and injuries are for the coaches. Bank details stay with Mollie; ReadyUp only shows the last four digits, so players know which account is linked. <a href="/privacy/">Read our privacy policy</a>.</p>
 </section>
 <section>
   <h2>When something breaks</h2>
