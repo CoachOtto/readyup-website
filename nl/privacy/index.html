@@ -242,6 +242,7 @@ form.contact .small{font-size:13px;color:#6B6B67;margin:0}
 .rate{font:800 40px/1 Barlow,Impact,sans-serif;min-width:92px}
 /* club setup video */
 .setup{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:48px;align-items:start}
+.setup-text{padding-top:15px}
 .setup-text h2{font-size:clamp(30px,4.5vw,44px);margin:0 0 10px}
 .list.steps{padding:28px 30px 28px 44px}
 .list.steps li{margin:0 0 18px;padding-left:6px}
@@ -267,9 +268,10 @@ form.contact .small{font-size:13px;color:#6B6B67;margin:0}
 .stage.at-end .promo-video{cursor:pointer}
 .promo-cta{position:absolute;left:37.9%;top:52.6%;width:24.2%;height:9.1%;border-radius:999px}
 .promo-cta:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.stage .sound-btn{left:8px;right:auto;font-size:13px;padding:9px 14px 9px 34px;background-position:12px center;background-size:16px;background-color:transparent;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.7);filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
-.stage .sound-btn[aria-pressed=true]{background-color:transparent;color:#fff;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 5 6 9H2v6h4l5 4V5z'/%3E%3Cpath d='M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14'/%3E%3C/svg%3E")}
-.stage .sound-btn:hover{text-decoration:underline}
+.stage .sound-btn,.vscreen .sound-btn{left:8px;right:auto;font-size:13px;padding:9px 14px 9px 34px;background-position:12px center;background-size:16px;background-color:transparent;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.7);filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
+.stage .sound-btn[aria-pressed=true],.vscreen .sound-btn[aria-pressed=true]{background-color:transparent;color:#fff;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 5 6 9H2v6h4l5 4V5z'/%3E%3Cpath d='M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14'/%3E%3C/svg%3E")}
+.stage .sound-btn:hover,.vscreen .sound-btn:hover{text-decoration:underline}
+.vscreen .sound-btn{left:auto;right:6px;top:8px}
 .replay-btn{position:absolute;right:8px;top:12px;border:0;border-radius:999px;background:transparent;text-shadow:0 1px 3px rgba(0,0,0,.7);color:#fff;font:600 13px Inter,sans-serif;padding:9px 14px;cursor:pointer}
 .replay-btn:focus-visible{outline:2px solid #D4AF37;outline-offset:2px}
 .vs-body{padding:14px;display:flex;flex-direction:column;gap:10px}
