@@ -229,6 +229,15 @@ form.contact .small{font-size:13px;color:#6B6B67;margin:0}
 .vs-head{background:#111;color:#fff;padding:26px 16px 16px}
 .vs-head b{display:block;font:800 26px/1 Barlow,Impact,sans-serif;text-transform:uppercase;margin-top:6px}
 .vs-head span{font-size:11px;opacity:.7}
+.stage.has-video{background:#111;display:block}
+.stage.has-video::before{display:none}
+.promo-video{width:100%;height:100%;object-fit:cover;display:block}
+.stage.at-end .promo-video{cursor:pointer}
+.promo-cta{position:absolute;left:37.9%;top:52.6%;width:24.2%;height:9.1%;border-radius:999px}
+.promo-cta:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.stage .sound-btn{left:12px;right:auto;font-size:13px;padding:9px 14px 9px 34px;background-position:12px center;background-size:16px}
+.replay-btn{position:absolute;right:12px;top:12px;border:0;border-radius:999px;background:rgba(17,17,17,.78);color:#fff;font:600 13px Inter,sans-serif;padding:9px 14px;cursor:pointer}
+.replay-btn:focus-visible{outline:2px solid #D4AF37;outline-offset:2px}
 .vs-body{padding:14px;display:flex;flex-direction:column;gap:10px}
 .vs-field{background:#fff;border-radius:12px;padding:10px 12px;font-size:11px;color:#6B6B67}
 .vs-field i{display:block;font-style:normal;color:#141414;font-size:13px;font-weight:600;margin-top:2px}
@@ -236,6 +245,7 @@ form.contact .small{font-size:13px;color:#6B6B67;margin:0}
 .vs-btn{margin-top:4px;background:#D4AF37;border-radius:999px;padding:11px;text-align:center;font-size:13px;font-weight:600;color:#141414}
 @media (max-width:720px){
   .stage{margin:32px -4px -70px;border-radius:18px;aspect-ratio:1/1}
+  .stage.has-video{aspect-ratio:16/9;margin-bottom:-40px}
   .phone{width:72%}
   .ph-answers span{font-size:12px;padding:9px 4px}
   .home{padding-top:120px;gap:80px}
@@ -258,11 +268,12 @@ form.contact .small{font-size:13px;color:#6B6B67;margin:0}
   <h1>Iedereen <span class="gold">ready</span>,<br>elke training.</h1>
   <p>De opkomst-app voor sportteams.</p>
   <div class="actions"><a class="btn gold big magnetic" href="/nl/contact/">Neem contact op</a><a class="btn ghost big" href="/app/" data-login>Inloggen</a></div>
-  <div class="stage"><div class="phone" aria-hidden="true">
-    <div class="phone-head"><span class="ph-team">‹ Heren 1</span><span class="ph-greet">Zie je dinsdag, Jesse?</span></div>
-    <div class="phone-card"><span class="ph-eyebrow">Dinsdag 20:00</span><span class="ph-title">Training</span>
-      <div class="ph-answers"><span class="yes">Ja, ik kom</span><span class="no">Nee</span></div></div>
-  </div></div>
+  <div class="stage has-video">
+    <video class="promo-video" src="/video/readyup-promo-nl.mp4" poster="/video/readyup-promo-nl.jpg" muted playsinline preload="auto" aria-label="ReadyUp in 30 seconden"></video>
+    <a class="promo-cta" href="/app/sign-up" hidden aria-label="Meld je club aan"></a>
+    <button type="button" class="sound-btn" aria-pressed="false" data-on="Geluid uit" data-off="Geluid aan">Geluid aan</button>
+    <button type="button" class="replay-btn" hidden>Opnieuw afspelen</button>
+  </div>
 </div>
 </header>
 <main>
@@ -363,6 +374,58 @@ form.contact .small{font-size:13px;color:#6B6B67;margin:0}
   };
   yes.addEventListener('click', () => pick('yes'));
   no.addEventListener('click', () => pick('no'));
+})();
+(() => {
+  const stage = document.querySelector('.stage.has-video');
+  if (!stage) return;
+  const video = stage.querySelector('.promo-video'), cta = stage.querySelector('.promo-cta');
+  const btn = stage.querySelector('.sound-btn'), replay = stage.querySelector('.replay-btn');
+  const END = 27.6;
+  let chosen = false;
+  const show = (on) => {
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.textContent = on ? btn.dataset.on : btn.dataset.off;
+  };
+  const sound = (on) => {
+    video.muted = !on;
+    if (on) video.volume = 0.6;
+    show(on);
+  };
+  const start = () => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    video.muted = false; video.volume = 0.6;
+    video.play().then(() => show(true)).catch(() => { video.muted = true; show(false); video.play().catch(() => {}); });
+  };
+  btn.addEventListener('click', () => {
+    const on = video.muted;
+    // the first time someone asks for sound a few seconds in, start over so they hear it all
+    if (on && !chosen && video.currentTime > 2 && video.currentTime < END) video.currentTime = 0;
+    chosen = true;
+    sound(on);
+    if (video.paused && !video.ended) video.play().catch(() => {});
+  });
+  const atEnd = () => video.ended || video.currentTime >= END;
+  video.addEventListener('timeupdate', () => {
+    const end = atEnd();
+    stage.classList.toggle('at-end', end);
+    cta.hidden = !end;
+  });
+  video.addEventListener('ended', () => { stage.classList.add('at-end'); cta.hidden = false; replay.hidden = false; });
+  video.addEventListener('click', () => {
+    if (atEnd()) { location.href = cta.href; return; }
+    if (video.paused) video.play().catch(() => {});
+    else if (video.muted) btn.click();
+  });
+  replay.addEventListener('click', () => {
+    replay.hidden = true; cta.hidden = true; stage.classList.remove('at-end');
+    video.currentTime = 0; video.play().catch(() => {});
+  });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver((entries) => {
+      for (const e of entries) if (!e.isIntersecting && !video.muted) sound(false);
+    }, { threshold: 0.4 }).observe(video);
+  }
+  start();
 })();</script>
 </body>
 </html>
