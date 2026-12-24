@@ -113,6 +113,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://readyup.team/club-agreement/"/>
   </url>
   <url>
+    <loc>https://readyup.team/compare/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://readyup.team/compare/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://readyup.team/nl/vergelijken/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://readyup.team/compare/"/>
+  </url>
+  <url>
+    <loc>https://readyup.team/nl/vergelijken/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://readyup.team/compare/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://readyup.team/nl/vergelijken/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://readyup.team/compare/"/>
+  </url>
+  <url>
     <loc>https://readyup.team/support/</loc>
     <lastmod>2026-12-24</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://readyup.team/support/"/>

@@ -58,6 +58,25 @@ main{width:100%;max-width:1180px;margin:0 auto;padding:40px 40px 48px;flex:1}
 @media (max-width:600px){.cards.c2,.cards.c3,.cards.c4{grid-template-columns:1fr}}
 .card{background:#fff;border-radius:20px;padding:22px}
 .clubs-hero p{max-width:820px}
+.compare-wrap{overflow-x:auto;background:#fff;border-radius:20px;-webkit-overflow-scrolling:touch}
+.compare{width:100%;border-collapse:collapse;min-width:720px;font-size:15px}
+.compare th,.compare td{padding:14px 12px;text-align:center;border-bottom:1px solid #EDEDEA;vertical-align:middle}
+.compare tr:last-child th,.compare tr:last-child td{border-bottom:0}
+.compare thead th{font:800 19px/1.1 Barlow,Impact,sans-serif;text-transform:uppercase;letter-spacing:.4px;padding-top:20px}
+.compare tbody th{text-align:left;font-weight:600;color:#141414;width:34%;padding-left:22px}
+.compare .us{background:#FFF8E1}
+.compare thead .us{background:#111;color:#D4AF37;border-radius:14px 14px 0 0}
+.compare .mark{display:inline-flex;width:28px;height:28px;border-radius:50%;align-items:center;justify-content:center;font-weight:700}
+.compare .yes .mark{background:#1B7A3A;color:#fff}
+.compare .no .mark{background:#EDEDEA;color:#9A9A95}
+.compare small{display:block;margin-top:4px;font-size:11.5px;line-height:1.3;color:#6B6B67}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.rule-grid.compare-others{grid-template-columns:repeat(3,1fr)}
+.compare-others h3{font-size:22px;margin:0 0 4px}
+.compare-others p{margin:0;color:#3D3D3D;font-size:15px}
+.sources a{color:inherit}
+@media (max-width:960px){.rule-grid.compare-others{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.rule-grid.compare-others{grid-template-columns:1fr}.compare tbody th,.compare thead th:first-child{position:sticky;left:0;background:#fff;z-index:1;min-width:150px;box-shadow:1px 0 0 #EDEDEA}}
 .rules{display:grid;grid-template-columns:380px minmax(0,1fr);gap:48px;align-items:center;margin-top:12px}
 .rules img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:24px;display:block}
 .rule-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px 34px}
