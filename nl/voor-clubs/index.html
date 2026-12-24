@@ -58,6 +58,15 @@ main{width:100%;max-width:1180px;margin:0 auto;padding:40px 40px 48px;flex:1}
 @media (max-width:600px){.cards.c2,.cards.c3,.cards.c4{grid-template-columns:1fr}}
 .card{background:#fff;border-radius:20px;padding:22px}
 .clubs-hero p{max-width:820px}
+.rules{display:grid;grid-template-columns:380px minmax(0,1fr);gap:48px;align-items:center;margin-top:12px}
+.rules img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:24px;display:block}
+.rule-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px 34px}
+.rule{display:flex;gap:12px}
+.rule svg{flex:none;margin-top:3px;color:#141414}
+.rule h3{font-size:21px;margin:0 0 3px}
+.rule p{margin:0;color:#3D3D3D;font-size:14.5px;line-height:1.5}
+@media (max-width:960px){.rules{grid-template-columns:1fr;gap:28px}.rules img{aspect-ratio:16/10;max-height:360px}}
+@media (max-width:600px){.rule-grid{grid-template-columns:1fr;gap:20px}}
 .feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 @media (max-width:960px){.feats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:600px){.feats{grid-template-columns:1fr}}
@@ -348,7 +357,10 @@ form.contact .small{font-size:13px;color:#6B6B67;margin:0}
 </section>
 <section>
   <h2>De regels en het geld van je club</h2>
-  <ul class="list"><li>De club bepaalt óf ze kosten rekent en hoeveel, volgens haar eigen regels (bijvoorbeeld de statuten of het huishoudelijk reglement).</li><li>Spelers zien elke prijs voordat ze reageren. Een nieuwe prijs geldt alleen voor latere activiteiten.</li><li>Op tijd afmelden, te laat afmelden, niet reageren en niet komen kunnen elk een eigen prijs hebben, of geen. Gratis missers (jokers) en een maandmaximum kunnen ook toegevoegd worden.</li><li>Blessures en afgelaste activiteiten zijn altijd gratis. Alleen volwassen spelers die hun bank hebben gekoppeld kunnen kosten krijgen, en nieuwe spelers krijgen eerst een gewenningsperiode.</li><li>Bezwaar maken gaat in de app; de club beslist, binnen de termijn die ze zelf instelt.</li><li>Het geld gaat naar de eigen Mollie-rekening van de club. ReadyUp houdt nooit geld van de club vast. Geen losse boetepot-app of Tikkies meer.</li></ul>
+  <div class="rules">
+    <img src="/img/features/huddle.jpg" alt="" width="800" height="1000" loading="lazy" decoding="async">
+    <div class="rule-grid"><div class="rule"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 7v6c0 4.5 3.4 7.6 8 8 4.6-.4 8-3.5 8-8V7z"/></svg><div><h3>Jouw club, jouw regels</h3><p>De club bepaalt óf en hoeveel ze rekent, volgens haar eigen statuten of huishoudelijk reglement.</p></div></div><div class="rule"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><div><h3>Vooraf duidelijk</h3><p>Spelers zien elke prijs voordat ze reageren. Een nieuwe prijs geldt alleen voor latere activiteiten.</p></div></div><div class="rule"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><div><h3>Een prijs per situatie</h3><p>Op tijd afmelden, te laat afmelden, niet reageren en niet komen: elk een eigen prijs, of geen. Jokers en een maandmaximum kunnen ook toegevoegd worden.</p></div></div><div class="rule"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/></svg><div><h3>Eerlijk</h3><p>Blessures en afgelaste activiteiten zijn altijd gratis. Alleen volwassenen met een gekoppelde bank betalen, en pas na een gewenningsperiode.</p></div></div><div class="rule"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><div><h3>Bezwaar in de app</h3><p>Spelers maken bezwaar in de app; de club beslist binnen de termijn die ze zelf instelt.</p></div></div><div class="rule"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h18M5 10v8M9.5 10v8M14.5 10v8M19 10v8M2 21h20M12 3l9 5H3z"/></svg><div><h3>Geld naar de club</h3><p>Rechtstreeks naar de eigen Mollie-rekening van de club. ReadyUp houdt nooit geld vast. Geen boetepot-app of Tikkies meer.</p></div></div></div>
+  </div>
   <p class="calc-note"><a href="/nl/prijzen/">Wat ReadyUp hiervoor rekent</a></p>
 </section>
 <section>
