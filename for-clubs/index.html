@@ -61,15 +61,15 @@ main{width:100%;max-width:1180px;margin:0 auto;padding:40px 40px 48px;flex:1}
 .feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 @media (max-width:960px){.feats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:600px){.feats{grid-template-columns:1fr}}
-.feat{position:relative;aspect-ratio:1;border-radius:20px;overflow:hidden;background:#1E1E1D;outline:none}
+.feat{position:relative;aspect-ratio:5/4;border-radius:20px;overflow:hidden;background:#1E1E1D;outline:none}
 .feat img{position:absolute;left:0;top:0;width:100%;height:116%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
-.feat-panel{position:absolute;left:0;right:0;bottom:0;background:#fff;padding:16px 22px 18px}
+.feat-panel{position:absolute;left:0;right:0;bottom:0;background:#fff;padding:14px 20px 16px}
 .feat-panel h3{font-size:26px;line-height:1;margin:0;color:#141414}
 .feat-more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.2,.8,.2,1)}
 .feat-more>div{overflow:hidden}
-.feat-more p{margin:8px 0 0;font-size:15px;line-height:1.5;color:#3D3D3D}
+.feat-more p{margin:6px 0 0;font-size:14.5px;line-height:1.45;color:#3D3D3D}
 .feat-more .more{display:inline-block;margin-top:6px;font-weight:600;font-size:15px}
-.feat:hover img,.feat:focus-within img,.feat.open img{transform:translateY(-12%)}
+.feat:hover img,.feat:focus-within img,.feat.open img{transform:translateY(-13%)}
 .feat:hover .feat-more,.feat:focus-within .feat-more,.feat.open .feat-more{grid-template-rows:1fr}
 .feat:focus-visible{box-shadow:0 0 0 3px #D4AF37}
 @media (hover:none){.feat{cursor:pointer}}
@@ -151,7 +151,8 @@ footer .company{margin:6px 0 0}
 .sport .about{grid-column:2;grid-row:1}
 @media (max-width:720px){.sport{grid-template-columns:1fr;gap:12px}.sport .field-col,.sport .about{grid-column:1;grid-row:auto}}
 .sport h2{font-size:38px;margin:0 0 8px}
-.forms{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.forms{display:inline-flex;flex-direction:column;align-items:stretch;gap:6px;margin:12px 0}
+.forms button{text-align:left}
 .pitch{position:relative;width:100%;aspect-ratio:100/155;border-radius:18px;overflow:hidden;background:#2E7D3E}
 .pitch svg{position:absolute;inset:0;width:100%;height:100%}
 .tok{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;width:84px;pointer-events:none}
@@ -290,23 +291,23 @@ form.contact .small{font-size:13px;color:#6B6B67;margin:0}
 <section style="margin-top:0">
   <h2>What your club gets</h2>
   <div class="feats"><article class="feat" tabindex="0">
-    <img src="/img/features/schedule.jpg" alt="" width="800" height="800" loading="lazy" decoding="async">
+    <img src="/img/features/schedule.jpg" alt="" width="1000" height="800" loading="lazy" decoding="async">
     <div class="feat-panel"><h3>Import match schedules</h3><div class="feat-more"><div><p>Matches come straight from your federation's calendar. Weekly trainings for the whole season are planned in one go.</p></div></div></div>
   </article><article class="feat" tabindex="0">
-    <img src="/img/features/teamsheets.jpg" alt="" width="800" height="800" loading="lazy" decoding="async">
+    <img src="/img/features/teamsheets.jpg" alt="" width="1000" height="800" loading="lazy" decoding="async">
     <div class="feat-panel"><h3>Make teamsheets</h3><div class="feat-more"><div><p>Pick a formation for your sport. ReadyUp fills it with the players who said Yes; you adjust it and publish it to the team.</p><a class="more" href="/sports/">See it per sport</a></div></div></div>
   </article><article class="feat" tabindex="0">
-    <img src="/img/features/rewards.jpg" alt="" width="800" height="800" loading="lazy" decoding="async">
-    <div class="feat-panel"><h3>Reward attendance</h3><div class="feat-more"><div><p>Rankings, streaks and monthly rewards for the players who show up. A club can even pay the season fee of its best attenders.</p></div></div></div>
+    <img src="/img/features/rewards.jpg" alt="" width="1000" height="800" loading="lazy" decoding="async">
+    <div class="feat-panel"><h3>Reward attendance</h3><div class="feat-more"><div><p>Rankings, streaks and rewards for showing up. Your club decides on monthly and season prizes that make everyone want to be there!</p></div></div></div>
   </article><article class="feat" tabindex="0">
-    <img src="/img/features/accountable.jpg" alt="" width="800" height="800" loading="lazy" decoding="async">
-    <div class="feat-panel"><h3>Keep players accountable</h3><div class="feat-more"><div><p>Yes or No in one tap, and reminders do the chasing. The club can set a small charge for cancelling late or not showing up.</p></div></div></div>
+    <img src="/img/features/accountable.jpg" alt="" width="1000" height="800" loading="lazy" decoding="async">
+    <div class="feat-panel"><h3>Keep players accountable</h3><div class="feat-more"><div><p>The club sets its own price for cancelling late, not answering or not showing up. Players see it before they answer, and the money goes straight to the club.</p></div></div></div>
   </article><article class="feat" tabindex="0">
-    <img src="/img/features/overview.jpg" alt="" width="800" height="800" loading="lazy" decoding="async">
+    <img src="/img/features/overview.jpg" alt="" width="1000" height="800" loading="lazy" decoding="async">
     <div class="feat-panel"><h3>Easy overview and statistics</h3><div class="feat-more"><div><p>Attendance for every team of the club on one screen, on a laptop or a phone. Coaches also see why someone can't come.</p></div></div></div>
   </article><article class="feat" tabindex="0">
-    <img src="/img/features/ages.jpg" alt="" width="800" height="800" loading="lazy" decoding="async">
-    <div class="feat-panel"><h3>For all ages</h3><div class="feat-more"><div><p>Players under 16 join with a parent, and only adult players can ever be charged. In English and Dutch.</p></div></div></div>
+    <img src="/img/features/ages.jpg" alt="" width="1000" height="800" loading="lazy" decoding="async">
+    <div class="feat-panel"><h3>For all ages</h3><div class="feat-more"><div><p>The app is in Dutch and English, and rankings, streaks and rewards are for everyone! The charges a club can set for not showing up only apply to adults.</p></div></div></div>
   </article></div>
 </section>
 <section id="calculator">
