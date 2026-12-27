@@ -76,7 +76,23 @@ main{width:100%;max-width:1180px;margin:0 auto;padding:40px 40px 48px;flex:1}
 .compare-others p{margin:0;color:#3D3D3D;font-size:15px}
 .sources a{color:inherit}
 @media (max-width:960px){.rule-grid.compare-others{grid-template-columns:1fr 1fr}}
-@media (max-width:600px){.rule-grid.compare-others{grid-template-columns:1fr}.compare tbody th,.compare thead th:first-child{position:sticky;left:0;background:#fff;z-index:1;min-width:150px;box-shadow:1px 0 0 #EDEDEA}}
+@media (max-width:600px){.rule-grid.compare-others{grid-template-columns:1fr}}
+/* Phones only: each row of the comparison becomes a card (ReadyUp on its own line, the others in a row of five), so nothing scrolls sideways. */
+@media (max-width:600px){
+  .compare-wrap{overflow:visible;background:none;border-radius:0}
+  .compare,.compare tbody{display:block;min-width:0}
+  .compare thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .compare tbody{display:flex;flex-direction:column;gap:12px}
+  .compare tr{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px 4px;background:#fff;border-radius:18px;padding:16px 12px 14px}
+  .compare tbody th{grid-column:1/-1;width:auto;padding:0 4px;border:0;font-size:16px;line-height:1.3}
+  .compare td{border:0;padding:0;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
+  .compare td::before{content:attr(data-app);font:600 10.5px/1.2 Inter,system-ui,sans-serif;color:#6B6B67;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+  .compare td.us{grid-column:1/-1;flex-direction:row;justify-content:flex-start;gap:10px;background:#FFF8E1;border-radius:12px;padding:9px 12px}
+  .compare td.us::before{font:800 16px/1 Barlow,Impact,sans-serif;color:#111;text-transform:uppercase;letter-spacing:.3px;min-width:74px}
+  .compare .mark{width:24px;height:24px;font-size:13px}
+  .compare small{margin:0;font-size:10px;line-height:1.25;text-align:center}
+  .compare td.us small{font-size:12.5px;text-align:left;color:#3D3D3D}
+}
 .rules{display:grid;grid-template-columns:380px minmax(0,1fr);gap:48px;align-items:center;margin-top:12px}
 .rules img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:24px;display:block}
 .rule-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px 34px}
@@ -85,10 +101,9 @@ main{width:100%;max-width:1180px;margin:0 auto;padding:40px 40px 48px;flex:1}
 .rule h3{font-size:21px;margin:0 0 3px}
 .rule p{margin:0;color:#3D3D3D;font-size:14.5px;line-height:1.5}
 @media (max-width:960px){.rules{grid-template-columns:1fr;gap:28px}.rules img{aspect-ratio:16/10;max-height:360px}}
-@media (max-width:600px){.rule-grid{grid-template-columns:1fr;gap:20px}}
+@media (max-width:600px){.rule-grid{display:flex;flex-direction:column;gap:16px}.rule h3{font-size:19px}}
 .feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 @media (max-width:960px){.feats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:600px){.feats{grid-template-columns:1fr}}
 .feat{position:relative;aspect-ratio:5/4;border-radius:20px;overflow:hidden;background:#1E1E1D;outline:none}
 .feat img{position:absolute;left:0;top:0;width:100%;height:116%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
 .feat-panel{position:absolute;left:0;right:0;bottom:0;background:#fff;padding:14px 20px 16px}
@@ -102,6 +117,16 @@ main{width:100%;max-width:1180px;margin:0 auto;padding:40px 40px 48px;flex:1}
 .feat:focus-visible{box-shadow:0 0 0 3px #D4AF37}
 @media (hover:none){.feat{cursor:pointer}}
 @media (prefers-reduced-motion:reduce){.feat img,.feat-more{transition:none}}
+/* Phones only: two columns of smaller tiles (after the tile rules, so these win). */
+@media (max-width:600px){
+  .feats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .feat{aspect-ratio:1/1.15;border-radius:16px}
+  .feat-panel{padding:8px 10px 9px}
+  .feat-panel h3{font-size:15px;line-height:1.05;letter-spacing:.2px}
+  .feat-more p{font-size:12px;line-height:1.35;margin-top:4px}
+  .feat-more .more{font-size:12.5px;margin-top:4px}
+  .feat.open .feat-panel{top:0;overflow:auto}
+}
 .card h2,.card h3{font-size:26px;margin:0 0 8px}
 .card p{margin:0;color:#3D3D3D}
 .card .more{display:inline-block;margin-top:10px;font-weight:600}
@@ -145,7 +170,17 @@ footer .company{margin:6px 0 0}
 .lead{font-size:18px;max-width:680px;color:#3D3D3D;margin:0}
 /* calculator */
 .calc{background:#111;color:#F2F2EE;border-radius:24px;padding:28px;display:grid;grid-template-columns:minmax(260px,380px) 1fr;gap:36px}
-@media (max-width:720px){.calc{grid-template-columns:1fr}}
+@media (max-width:720px){
+  .calc{grid-template-columns:minmax(0,1fr);padding:22px 18px;gap:26px}
+  .calc>*{min-width:0}
+  .field{flex-wrap:wrap;row-gap:8px}
+  .field label{flex:1 1 140px;min-width:0}
+  .field .in{margin-left:auto;min-width:0}
+  .field input[type=number]{width:70px}
+  .field:has(input[type=range]) .in{flex:1 1 100%}
+  .field input[type=range]{flex:1;min-width:0;width:auto}
+  .result .small,.result .reward{overflow-wrap:anywhere}
+}
 .field{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid rgba(242,242,238,.14)}
 .field label{font-size:15px}
 .field .in{display:flex;align-items:center;gap:6px;font-weight:600}
@@ -278,7 +313,12 @@ form.contact .small{font-size:13px;color:#6B6B67;margin:0}
 .setup-privacy{margin-top:64px}
 .setup-privacy .intro{max-width:760px}
 .setup .vphone{margin-top:8px}
-@media (max-width:720px){.setup{grid-template-columns:1fr}}
+@media (max-width:720px){
+  .setup{display:flex;flex-direction:column;gap:0}
+  .setup-text{display:contents}
+  .setup .vphone{order:1;margin:28px auto 0}
+  .setup-privacy{order:2;margin-top:56px}
+}
 .vphone{width:290px;aspect-ratio:9/19;border-radius:36px;background:#0B0B0B;padding:9px;justify-self:center;box-shadow:0 24px 48px rgba(0,0,0,.18)}
 .vscreen{width:100%;height:100%;border-radius:28px;overflow:hidden;background:#F4F4F2;display:flex;flex-direction:column}
 .setup-video{width:100%;height:100%;object-fit:cover;display:block}
@@ -334,7 +374,7 @@ form.contact .small{font-size:13px;color:#6B6B67;margin:0}
 <section style="margin-top:0">
   <div class="compare-wrap"><table class="compare">
     <thead><tr><th scope="col"><span class="sr">Functie</span></th><th scope="col" class="us">ReadyUp</th><th scope="col">Spond</th><th scope="col">SportEasy</th><th scope="col">Heja</th><th scope="col">TeamSnap</th><th scope="col">WhatsApp</th></tr></thead>
-    <tbody><tr><th scope="row">Ja of Nee per activiteit, met automatische herinneringen</th><td class="us yes"><span class="mark" aria-label="Ja">✓</span></td><td class="yes"><span class="mark" aria-label="Ja">✓</span></td><td class="yes"><span class="mark" aria-label="Ja">✓</span></td><td class="yes"><span class="mark" aria-label="Ja">✓</span></td><td class="yes"><span class="mark" aria-label="Ja">✓</span><small>betaald</small></td><td class="no"><span class="mark" aria-label="Nee">✕</span><small>poll, geen herinneringen</small></td></tr><tr><th scope="row">Opstellingen voor je sport</th><td class="us yes"><span class="mark" aria-label="Ja">✓</span><small>11 sporten</small></td><td class="yes"><span class="mark" aria-label="Ja">✓</span><small>alleen voetbal</small></td><td class="yes"><span class="mark" aria-label="Ja">✓</span></td><td class="no"><span class="mark" aria-label="Nee">✕</span></td><td class="yes"><span class="mark" aria-label="Ja">✓</span><small>betaald</small></td><td class="no"><span class="mark" aria-label="Nee">✕</span></td></tr><tr><th scope="row">Wedstrijdschema van je bond importeren, automatisch bijgewerkt</th><td class="us yes"><span class="mark" aria-label="Ja">✓</span><small>twee keer per dag bijgewerkt</small></td><td class="no"><span class="mark" aria-label="Nee">✕</span><small>niet voor Nederlandse bonden, geen updates</small></td><td class="no"><span class="mark" aria-label="Nee">✕</span></td><td class="no"><span class="mark" aria-label="Nee">✕</span></td><td class="no"><span class="mark" aria-label="Nee">✕</span><small>alleen CSV-bestand</small></td><td class="no"><span class="mark" aria-label="Nee">✕</span></td></tr><tr><th scope="row">Automatische kosten voor te laat afmelden of niet komen, met eigen tarieven van de club</th><td class="us yes"><span class="mark" aria-label="Ja">✓</span></td><td class="no"><span class="mark" aria-label="Nee">✕</span></td><td class="no"><span class="mark" aria-label="Nee">✕</span></td><td class="no"><span class="mark" aria-label="Nee">✕</span></td><td class="no"><span class="mark" aria-label="Nee">✕</span></td><td class="no"><span class="mark" aria-label="Nee">✕</span></td></tr><tr><th scope="row">Ranglijsten, reeksen en beloningen voor wie er is</th><td class="us yes"><span class="mark" aria-label="Ja">✓</span></td><td class="no"><span class="mark" aria-label="Nee">✕</span></td><td class="no"><span class="mark" aria-label="Nee">✕</span></td><td class="no"><span class="mark" aria-label="Nee">✕</span></td><td class="no"><span class="mark" aria-label="Nee">✕</span></td><td class="no"><span class="mark" aria-label="Nee">✕</span></td></tr><tr><th scope="row">Geen advertenties</th><td class="us yes"><span class="mark" aria-label="Ja">✓</span></td><td class="no"><span class="mark" aria-label="Nee">✕</span><small>merkpartners</small></td><td class="no"><span class="mark" aria-label="Nee">✕</span><small>gratis versie</small></td><td class="no"><span class="mark" aria-label="Nee">✕</span><small>gratis versie</small></td><td class="no"><span class="mark" aria-label="Nee">✕</span><small>ook bij betaald</small></td><td class="no"><span class="mark" aria-label="Nee">✕</span><small>in Updates</small></td></tr><tr><th scope="row">In het Nederlands</th><td class="us yes"><span class="mark" aria-label="Ja">✓</span></td><td class="yes"><span class="mark" aria-label="Ja">✓</span></td><td class="yes"><span class="mark" aria-label="Ja">✓</span></td><td class="no"><span class="mark" aria-label="Nee">✕</span></td><td class="no"><span class="mark" aria-label="Nee">✕</span></td><td class="yes"><span class="mark" aria-label="Ja">✓</span></td></tr></tbody>
+    <tbody><tr><th scope="row">Ja of Nee per activiteit, met automatische herinneringen</th><td class="us yes" data-app="ReadyUp"><span class="mark" aria-label="Ja">✓</span></td><td class="yes" data-app="Spond"><span class="mark" aria-label="Ja">✓</span></td><td class="yes" data-app="SportEasy"><span class="mark" aria-label="Ja">✓</span></td><td class="yes" data-app="Heja"><span class="mark" aria-label="Ja">✓</span></td><td class="yes" data-app="TeamSnap"><span class="mark" aria-label="Ja">✓</span><small>betaald</small></td><td class="no" data-app="WhatsApp"><span class="mark" aria-label="Nee">✕</span><small>poll, geen herinneringen</small></td></tr><tr><th scope="row">Opstellingen voor je sport</th><td class="us yes" data-app="ReadyUp"><span class="mark" aria-label="Ja">✓</span><small>11 sporten</small></td><td class="yes" data-app="Spond"><span class="mark" aria-label="Ja">✓</span><small>alleen voetbal</small></td><td class="yes" data-app="SportEasy"><span class="mark" aria-label="Ja">✓</span></td><td class="no" data-app="Heja"><span class="mark" aria-label="Nee">✕</span></td><td class="yes" data-app="TeamSnap"><span class="mark" aria-label="Ja">✓</span><small>betaald</small></td><td class="no" data-app="WhatsApp"><span class="mark" aria-label="Nee">✕</span></td></tr><tr><th scope="row">Wedstrijdschema van je bond importeren, automatisch bijgewerkt</th><td class="us yes" data-app="ReadyUp"><span class="mark" aria-label="Ja">✓</span><small>twee keer per dag bijgewerkt</small></td><td class="no" data-app="Spond"><span class="mark" aria-label="Nee">✕</span><small>niet voor Nederlandse bonden, geen updates</small></td><td class="no" data-app="SportEasy"><span class="mark" aria-label="Nee">✕</span></td><td class="no" data-app="Heja"><span class="mark" aria-label="Nee">✕</span></td><td class="no" data-app="TeamSnap"><span class="mark" aria-label="Nee">✕</span><small>alleen CSV-bestand</small></td><td class="no" data-app="WhatsApp"><span class="mark" aria-label="Nee">✕</span></td></tr><tr><th scope="row">Automatische kosten voor te laat afmelden of niet komen, met eigen tarieven van de club</th><td class="us yes" data-app="ReadyUp"><span class="mark" aria-label="Ja">✓</span></td><td class="no" data-app="Spond"><span class="mark" aria-label="Nee">✕</span></td><td class="no" data-app="SportEasy"><span class="mark" aria-label="Nee">✕</span></td><td class="no" data-app="Heja"><span class="mark" aria-label="Nee">✕</span></td><td class="no" data-app="TeamSnap"><span class="mark" aria-label="Nee">✕</span></td><td class="no" data-app="WhatsApp"><span class="mark" aria-label="Nee">✕</span></td></tr><tr><th scope="row">Ranglijsten, reeksen en beloningen voor wie er is</th><td class="us yes" data-app="ReadyUp"><span class="mark" aria-label="Ja">✓</span></td><td class="no" data-app="Spond"><span class="mark" aria-label="Nee">✕</span></td><td class="no" data-app="SportEasy"><span class="mark" aria-label="Nee">✕</span></td><td class="no" data-app="Heja"><span class="mark" aria-label="Nee">✕</span></td><td class="no" data-app="TeamSnap"><span class="mark" aria-label="Nee">✕</span></td><td class="no" data-app="WhatsApp"><span class="mark" aria-label="Nee">✕</span></td></tr><tr><th scope="row">Geen advertenties</th><td class="us yes" data-app="ReadyUp"><span class="mark" aria-label="Ja">✓</span></td><td class="no" data-app="Spond"><span class="mark" aria-label="Nee">✕</span><small>merkpartners</small></td><td class="no" data-app="SportEasy"><span class="mark" aria-label="Nee">✕</span><small>gratis versie</small></td><td class="no" data-app="Heja"><span class="mark" aria-label="Nee">✕</span><small>gratis versie</small></td><td class="no" data-app="TeamSnap"><span class="mark" aria-label="Nee">✕</span><small>ook bij betaald</small></td><td class="no" data-app="WhatsApp"><span class="mark" aria-label="Nee">✕</span><small>in Updates</small></td></tr><tr><th scope="row">In het Nederlands</th><td class="us yes" data-app="ReadyUp"><span class="mark" aria-label="Ja">✓</span></td><td class="yes" data-app="Spond"><span class="mark" aria-label="Ja">✓</span></td><td class="yes" data-app="SportEasy"><span class="mark" aria-label="Ja">✓</span></td><td class="no" data-app="Heja"><span class="mark" aria-label="Nee">✕</span></td><td class="no" data-app="TeamSnap"><span class="mark" aria-label="Nee">✕</span></td><td class="yes" data-app="WhatsApp"><span class="mark" aria-label="Ja">✓</span></td></tr></tbody>
   </table></div>
   <p class="calc-note">Op basis van de eigen websites en app-store-pagina's van elke app, gecontroleerd in december 2026. De andere apps kunnen wel handmatig betaalverzoeken sturen, maar rekenen niet automatisch per gemiste activiteit. Spond importeert wedstrijden alleen van Noorse, Deense en Engelse bonden, eenmalig; bij SportEasy en Heja vonden we geen import uit een bondsagenda. Klopt er iets niet? Mail <a href="mailto:support@readyup.team">support@readyup.team</a>, dan passen we het aan.</p>
 </section>
