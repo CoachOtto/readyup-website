@@ -75,6 +75,9 @@ main{width:100%;max-width:1180px;margin:0 auto;padding:40px 40px 48px;flex:1}
 .compare-others h3{font-size:22px;margin:0 0 4px}
 .compare-others p{margin:0;color:#3D3D3D;font-size:15px}
 .sources a{color:inherit}
+.sources h2{font-size:26px}
+.source-list{margin:14px 0 0;padding:0 0 0 18px;columns:2 260px;column-gap:40px;font-size:14px;color:#3D3D3D}
+.source-list li{margin:0 0 8px;break-inside:avoid}
 @media (max-width:960px){.rule-grid.compare-others{grid-template-columns:1fr 1fr}}
 @media (max-width:600px){.rule-grid.compare-others{grid-template-columns:1fr}}
 /* Phones only: each row of the comparison becomes a card (ReadyUp on its own line, the others in a row of five), so nothing scrolls sideways. */
@@ -115,7 +118,13 @@ main{width:100%;max-width:1180px;margin:0 auto;padding:40px 40px 48px;flex:1}
 .feat:hover img,.feat:focus-within img,.feat.open img{transform:translateY(-13%)}
 .feat:hover .feat-more,.feat:focus-within .feat-more,.feat.open .feat-more{grid-template-rows:1fr}
 .feat:focus-visible{box-shadow:0 0 0 3px #D4AF37}
-@media (hover:none){.feat{cursor:pointer}}
+@media (hover:none){
+  .feat{cursor:pointer}
+  .feat:hover img,.feat:focus-within img{transform:none}
+  .feat:hover .feat-more,.feat:focus-within .feat-more{grid-template-rows:0fr}
+  .feat.open img{transform:translateY(-13%)}
+  .feat.open .feat-more{grid-template-rows:1fr}
+}
 @media (prefers-reduced-motion:reduce){.feat img,.feat-more{transition:none}}
 /* Phones only: two columns of smaller tiles (after the tile rules, so these win). */
 @media (max-width:600px){
@@ -125,7 +134,7 @@ main{width:100%;max-width:1180px;margin:0 auto;padding:40px 40px 48px;flex:1}
   .feat-panel h3{font-size:15px;line-height:1.05;letter-spacing:.2px}
   .feat-more p{font-size:12px;line-height:1.35;margin-top:4px}
   .feat-more .more{font-size:12.5px;margin-top:4px}
-  .feat.open .feat-panel{top:0;overflow:auto}
+  .feat-panel{max-height:100%;overflow:auto}
 }
 .card h2,.card h3{font-size:26px;margin:0 0 8px}
 .card p{margin:0;color:#3D3D3D}
