@@ -155,6 +155,32 @@ section>.intro{max-width:680px;color:#3D3D3D;margin:0 0 20px;font-size:17px}
 .doc ul{margin:0 0 12px;padding-left:22px;color:#2B2B2B}
 .doc li{margin:0 0 6px}
 .list{background:#fff;border-radius:20px;padding:22px 26px;margin:0;max-width:760px}
+/* The money cycle (pricing): stations on a ring on wide screens, a numbered column on phones. */
+.mc{position:relative;max-width:760px;aspect-ratio:760/560;margin:8px 0 48px}
+.mc-ring{position:absolute;inset:0;width:100%;height:100%}
+.mc-steps{list-style:none;margin:0;padding:0}
+.mc-step{position:absolute;width:27%;transform:translate(-50%,-50%);background:#fff;border-radius:18px;padding:16px 16px 14px;box-shadow:0 1px 0 rgba(17,17,17,.04),0 8px 24px rgba(17,17,17,.06)}
+.mc-1{left:50%;top:14.3%}.mc-2{left:76.3%;top:50%}.mc-3{left:50%;top:85.7%}.mc-4{left:23.7%;top:50%}
+.mc-step h3{font-size:19px;margin:0 0 5px;padding-right:30px}
+.mc-step p{margin:0;font-size:13.5px;line-height:1.45;color:#3D3D3D}
+.mc-n{position:absolute;top:12px;right:12px;width:26px;height:26px;border-radius:50%;background:#D4AF37;color:#111;font:800 15px/26px Barlow,Impact,sans-serif;text-align:center}
+.mc-centre{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:24%;text-align:center}
+.mc-centre b{display:block;font:800 28px/1 Barlow,Impact,sans-serif;text-transform:uppercase;letter-spacing:.4px}
+.mc-centre span{display:block;margin-top:6px;font-size:13px;line-height:1.4;color:#55554F}
+.mc-loop{display:none}
+@media (max-width:760px){
+  .mc{aspect-ratio:auto;margin-bottom:0}
+  .mc-ring{display:none}
+  .mc-centre{position:static;transform:none;width:auto;text-align:left;margin:0 0 16px}
+  .mc-centre b{font-size:22px}
+  .mc-steps{position:relative;display:flex;flex-direction:column;gap:12px;padding-left:40px}
+  .mc-steps::before{content:'';position:absolute;left:12px;top:14px;bottom:14px;width:3px;border-radius:2px;background:#D4AF37}
+  .mc-step{position:relative;left:auto;top:auto;width:auto;transform:none}
+  .mc-step h3{padding-right:0}
+  .mc-n{top:14px;right:auto;left:-41px;box-shadow:0 0 0 4px #F4F4F2}
+  .mc-loop{display:block;margin:12px 0 0 40px;font-size:13.5px;color:#55554F}
+  .mc-loop::before{content:'↺ ';color:#B8962A;font-weight:700}
+}
 .list li{margin:0 0 10px;padding-left:4px}
 .list li:last-child{margin:0}
 .doc-version{color:#6B6B67;font-size:13px;margin:0 0 18px}

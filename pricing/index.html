@@ -155,6 +155,32 @@ section>.intro{max-width:680px;color:#3D3D3D;margin:0 0 20px;font-size:17px}
 .doc ul{margin:0 0 12px;padding-left:22px;color:#2B2B2B}
 .doc li{margin:0 0 6px}
 .list{background:#fff;border-radius:20px;padding:22px 26px;margin:0;max-width:760px}
+/* The money cycle (pricing): stations on a ring on wide screens, a numbered column on phones. */
+.mc{position:relative;max-width:760px;aspect-ratio:760/560;margin:8px 0 48px}
+.mc-ring{position:absolute;inset:0;width:100%;height:100%}
+.mc-steps{list-style:none;margin:0;padding:0}
+.mc-step{position:absolute;width:27%;transform:translate(-50%,-50%);background:#fff;border-radius:18px;padding:16px 16px 14px;box-shadow:0 1px 0 rgba(17,17,17,.04),0 8px 24px rgba(17,17,17,.06)}
+.mc-1{left:50%;top:14.3%}.mc-2{left:76.3%;top:50%}.mc-3{left:50%;top:85.7%}.mc-4{left:23.7%;top:50%}
+.mc-step h3{font-size:19px;margin:0 0 5px;padding-right:30px}
+.mc-step p{margin:0;font-size:13.5px;line-height:1.45;color:#3D3D3D}
+.mc-n{position:absolute;top:12px;right:12px;width:26px;height:26px;border-radius:50%;background:#D4AF37;color:#111;font:800 15px/26px Barlow,Impact,sans-serif;text-align:center}
+.mc-centre{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:24%;text-align:center}
+.mc-centre b{display:block;font:800 28px/1 Barlow,Impact,sans-serif;text-transform:uppercase;letter-spacing:.4px}
+.mc-centre span{display:block;margin-top:6px;font-size:13px;line-height:1.4;color:#55554F}
+.mc-loop{display:none}
+@media (max-width:760px){
+  .mc{aspect-ratio:auto;margin-bottom:0}
+  .mc-ring{display:none}
+  .mc-centre{position:static;transform:none;width:auto;text-align:left;margin:0 0 16px}
+  .mc-centre b{font-size:22px}
+  .mc-steps{position:relative;display:flex;flex-direction:column;gap:12px;padding-left:40px}
+  .mc-steps::before{content:'';position:absolute;left:12px;top:14px;bottom:14px;width:3px;border-radius:2px;background:#D4AF37}
+  .mc-step{position:relative;left:auto;top:auto;width:auto;transform:none}
+  .mc-step h3{padding-right:0}
+  .mc-n{top:14px;right:auto;left:-41px;box-shadow:0 0 0 4px #F4F4F2}
+  .mc-loop{display:block;margin:12px 0 0 40px;font-size:13.5px;color:#55554F}
+  .mc-loop::before{content:'↺ ';color:#B8962A;font-weight:700}
+}
 .list li{margin:0 0 10px;padding-left:4px}
 .list li:last-child{margin:0}
 .doc-version{color:#6B6B67;font-size:13px;margin:0 0 18px}
@@ -410,11 +436,16 @@ form.contact .small{font-size:13px;color:#6B6B67;margin:0}
 </section>
 <section>
   <h2>How the money moves</h2>
-  <ol class="list"><li>Charges build up on the player's balance during the month.</li><li>Five days before the collection, the player gets a statement of every charge.</li><li>Once a month the balance is collected if it has reached the club's minimum (at least €10; at the end of the season everything from €1).</li><li>Mollie collects by direct debit or card into the club's own Mollie account. ReadyUp's percentage is deducted automatically; ReadyUp never holds the club's money.</li><li>Mollie's own transaction fee (€0.35 per direct debit at the time of writing) is paid by the club, under its own agreement with Mollie.</li></ol>
-</section>
-<section>
-  <h2>Changes to the rate</h2>
-  <p class="intro">For founding clubs the rate is fixed until and including 30 June 2029. After that, and for later clubs, ReadyUp changes its rate at most once every 12 months, announced at least 2 months ahead. The club can then end the agreement free of charge. It is all in the <a href="/club-agreement/">club agreement</a>.</p>
+  <div class="mc" role="group" aria-label="The monthly money cycle">
+    <svg class="mc-ring" viewBox="0 0 760 560" aria-hidden="true">
+      <defs><marker id="mc-arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#D4AF37"/></marker></defs>
+      <circle cx="380" cy="280" r="200" fill="none" stroke="#E7E2CF" stroke-width="3"/>
+      <g fill="none" stroke="#D4AF37" stroke-width="4" stroke-linecap="round"><path d="M 480.0 106.8 A 200 200 0 0 1 553.2 180.0" marker-end="url(#mc-arrow)"/><path d="M 553.2 380.0 A 200 200 0 0 1 480.0 453.2" marker-end="url(#mc-arrow)"/><path d="M 280.0 453.2 A 200 200 0 0 1 206.8 380.0" marker-end="url(#mc-arrow)"/><path d="M 206.8 180.0 A 200 200 0 0 1 280.0 106.8" marker-end="url(#mc-arrow)"/></g>
+    </svg>
+    <div class="mc-centre"><b>Every month</b><span>The money goes straight to the club. ReadyUp never holds it.</span></div>
+    <ol class="mc-steps"><li class="mc-step mc-1"><span class="mc-n" aria-hidden="true">1</span><h3>Charges build up</h3><p>During the month, charges land on the player's balance at the club's own prices.</p></li><li class="mc-step mc-2"><span class="mc-n" aria-hidden="true">2</span><h3>Statement first</h3><p>Five days before the collection, the player gets a statement of every charge.</p></li><li class="mc-step mc-3"><span class="mc-n" aria-hidden="true">3</span><h3>Monthly collection</h3><p>When the balance has reached the club's minimum (at least €10). At the end of the season, everything from €1.</p></li><li class="mc-step mc-4"><span class="mc-n" aria-hidden="true">4</span><h3>Into the club’s account</h3><p>Mollie collects by direct debit or card into the club's own Mollie account. ReadyUp's percentage comes off automatically; the club pays Mollie's €0.35 per direct debit.</p></li></ol>
+    <p class="mc-loop">Then it starts again at 1, for the next month.</p>
+  </div>
 </section>
 <div class="ask"><div><h2>Want ReadyUp for your club?</h2><p>Tell us about your club. We answer within one working day and, if you like, help you set up in person.</p></div><a class="btn gold big magnetic" href="/contact/">Get in touch</a></div>
 </main>

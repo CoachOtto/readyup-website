@@ -155,6 +155,32 @@ section>.intro{max-width:680px;color:#3D3D3D;margin:0 0 20px;font-size:17px}
 .doc ul{margin:0 0 12px;padding-left:22px;color:#2B2B2B}
 .doc li{margin:0 0 6px}
 .list{background:#fff;border-radius:20px;padding:22px 26px;margin:0;max-width:760px}
+/* The money cycle (pricing): stations on a ring on wide screens, a numbered column on phones. */
+.mc{position:relative;max-width:760px;aspect-ratio:760/560;margin:8px 0 48px}
+.mc-ring{position:absolute;inset:0;width:100%;height:100%}
+.mc-steps{list-style:none;margin:0;padding:0}
+.mc-step{position:absolute;width:27%;transform:translate(-50%,-50%);background:#fff;border-radius:18px;padding:16px 16px 14px;box-shadow:0 1px 0 rgba(17,17,17,.04),0 8px 24px rgba(17,17,17,.06)}
+.mc-1{left:50%;top:14.3%}.mc-2{left:76.3%;top:50%}.mc-3{left:50%;top:85.7%}.mc-4{left:23.7%;top:50%}
+.mc-step h3{font-size:19px;margin:0 0 5px;padding-right:30px}
+.mc-step p{margin:0;font-size:13.5px;line-height:1.45;color:#3D3D3D}
+.mc-n{position:absolute;top:12px;right:12px;width:26px;height:26px;border-radius:50%;background:#D4AF37;color:#111;font:800 15px/26px Barlow,Impact,sans-serif;text-align:center}
+.mc-centre{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:24%;text-align:center}
+.mc-centre b{display:block;font:800 28px/1 Barlow,Impact,sans-serif;text-transform:uppercase;letter-spacing:.4px}
+.mc-centre span{display:block;margin-top:6px;font-size:13px;line-height:1.4;color:#55554F}
+.mc-loop{display:none}
+@media (max-width:760px){
+  .mc{aspect-ratio:auto;margin-bottom:0}
+  .mc-ring{display:none}
+  .mc-centre{position:static;transform:none;width:auto;text-align:left;margin:0 0 16px}
+  .mc-centre b{font-size:22px}
+  .mc-steps{position:relative;display:flex;flex-direction:column;gap:12px;padding-left:40px}
+  .mc-steps::before{content:'';position:absolute;left:12px;top:14px;bottom:14px;width:3px;border-radius:2px;background:#D4AF37}
+  .mc-step{position:relative;left:auto;top:auto;width:auto;transform:none}
+  .mc-step h3{padding-right:0}
+  .mc-n{top:14px;right:auto;left:-41px;box-shadow:0 0 0 4px #F4F4F2}
+  .mc-loop{display:block;margin:12px 0 0 40px;font-size:13.5px;color:#55554F}
+  .mc-loop::before{content:'↺ ';color:#B8962A;font-weight:700}
+}
 .list li{margin:0 0 10px;padding-left:4px}
 .list li:last-child{margin:0}
 .doc-version{color:#6B6B67;font-size:13px;margin:0 0 18px}
@@ -410,11 +436,16 @@ form.contact .small{font-size:13px;color:#6B6B67;margin:0}
 </section>
 <section>
   <h2>Hoe het geld loopt</h2>
-  <ol class="list"><li>Kosten komen gedurende de maand op het saldo van de speler.</li><li>Vijf dagen voor de incasso krijgt de speler een overzicht van elke post.</li><li>Eén keer per maand wordt het saldo geïnd, als het het minimum van de club heeft bereikt (minstens €10; aan het eind van het seizoen alles vanaf €1).</li><li>Mollie int per automatische incasso of kaart, op de eigen Mollie-rekening van de club. Het percentage van ReadyUp wordt automatisch ingehouden; ReadyUp houdt nooit geld van de club vast.</li><li>Mollie’s eigen transactiekosten (€0,35 per incasso bij het schrijven) betaalt de club, onder haar eigen afspraak met Mollie.</li></ol>
-</section>
-<section>
-  <h2>Tariefwijzigingen</h2>
-  <p class="intro">Voor founding clubs staat het tarief vast tot en met 30 juni 2029. Daarna, en voor latere clubs, verandert ReadyUp het tarief hooguit één keer per 12 maanden, met minstens 2 maanden vooraankondiging. De club kan dan kosteloos opzeggen. Alles staat in de <a href="/nl/club-agreement/">clubovereenkomst</a>.</p>
+  <div class="mc" role="group" aria-label="De maandelijkse geldcyclus">
+    <svg class="mc-ring" viewBox="0 0 760 560" aria-hidden="true">
+      <defs><marker id="mc-arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#D4AF37"/></marker></defs>
+      <circle cx="380" cy="280" r="200" fill="none" stroke="#E7E2CF" stroke-width="3"/>
+      <g fill="none" stroke="#D4AF37" stroke-width="4" stroke-linecap="round"><path d="M 480.0 106.8 A 200 200 0 0 1 553.2 180.0" marker-end="url(#mc-arrow)"/><path d="M 553.2 380.0 A 200 200 0 0 1 480.0 453.2" marker-end="url(#mc-arrow)"/><path d="M 280.0 453.2 A 200 200 0 0 1 206.8 380.0" marker-end="url(#mc-arrow)"/><path d="M 206.8 180.0 A 200 200 0 0 1 280.0 106.8" marker-end="url(#mc-arrow)"/></g>
+    </svg>
+    <div class="mc-centre"><b>Elke maand</b><span>Het geld gaat rechtstreeks naar de club. ReadyUp houdt het nooit vast.</span></div>
+    <ol class="mc-steps"><li class="mc-step mc-1"><span class="mc-n" aria-hidden="true">1</span><h3>Kosten op het saldo</h3><p>Gedurende de maand komen kosten op het saldo van de speler, tegen de prijzen van de club.</p></li><li class="mc-step mc-2"><span class="mc-n" aria-hidden="true">2</span><h3>Overzicht vooraf</h3><p>Vijf dagen voor de incasso krijgt de speler een overzicht van elke post.</p></li><li class="mc-step mc-3"><span class="mc-n" aria-hidden="true">3</span><h3>Incasso per maand</h3><p>Als het saldo het minimum van de club heeft bereikt (minstens €10). Aan het eind van het seizoen alles vanaf €1.</p></li><li class="mc-step mc-4"><span class="mc-n" aria-hidden="true">4</span><h3>Naar de club</h3><p>Mollie int per incasso of kaart op de eigen Mollie-rekening van de club. Het percentage van ReadyUp gaat er automatisch af; Mollie’s €0,35 per incasso betaalt de club.</p></li></ol>
+    <p class="mc-loop">Daarna begint het weer bij 1, voor de volgende maand.</p>
+  </div>
 </section>
 <div class="ask"><div><h2>ReadyUp voor jouw club?</h2><p>Vertel ons over je club. We reageren binnen één werkdag en helpen je, als je wilt, persoonlijk met opzetten.</p></div><a class="btn gold big magnetic" href="/nl/contact/">Neem contact op</a></div>
 </main>
