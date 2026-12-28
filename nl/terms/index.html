@@ -218,7 +218,7 @@ footer .company{margin:6px 0 0}
 .picker{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
 .picker button,.forms button{border:1px solid #D6D6D2;background:#fff;color:#141414;border-radius:999px;padding:8px 14px;font:600 14px Inter,system-ui,sans-serif;cursor:pointer}
 .picker button[aria-pressed=true],.forms button[aria-pressed=true]{background:#111;color:#fff;border-color:#111}
-.sport{display:grid;grid-template-columns:minmax(260px,360px) 1fr;gap:28px;align-items:start}
+.sport{display:grid;grid-template-columns:minmax(280px,440px) 1fr;gap:36px;align-items:start}
 .sport .field-col{grid-column:1;grid-row:1}
 .sport .about{grid-column:2;grid-row:1}
 @media (max-width:720px){.sport{grid-template-columns:1fr;gap:12px}.sport .field-col,.sport .about{grid-column:1;grid-row:auto}}
@@ -232,11 +232,12 @@ footer .company{margin:6px 0 0}
 .own-msg{margin:6px 0 0;font-size:13.5px;line-height:1.45;color:#6B6B67}
 .own-msg.warn{color:#7A4B00}
 .own-suggest{border:0;background:none;padding:0;font:600 13.5px Inter,system-ui,sans-serif;color:#141414;text-decoration:underline;cursor:pointer}
-.pitch{position:relative;width:100%;aspect-ratio:100/155;border-radius:18px;overflow:hidden;background:#2E7D3E}
+.pitch{position:relative;width:100%;aspect-ratio:100/155;border-radius:18px;overflow:hidden;background:#2E7D3E;container-type:inline-size}
 .pitch svg{position:absolute;inset:0;width:100%;height:100%}
-.tok{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;width:84px;pointer-events:none}
-.tok b{width:30px;height:30px;border-radius:50%;background:#111;border:2px solid #fff;color:#D4AF37;font:800 15px/26px Barlow,Impact,sans-serif;text-align:center}
-.tok span{margin-top:2px;font-size:10.5px;line-height:1.2;color:#fff;text-align:center;text-shadow:0 1px 2px rgba(0,0,0,.8)}
+/* Players grow with the pitch (as in the app), so a wide pitch looks as full as a phone's. The circle's centre is the spot. */
+.tok{position:absolute;transform:translate(-50%,-6cqw);display:flex;flex-direction:column;align-items:center;width:23cqw;pointer-events:none}
+.tok b{box-sizing:border-box;width:12cqw;height:12cqw;border-radius:50%;background:#111;border:.6cqw solid #fff;color:#D4AF37;font:800 5.6cqw/10.8cqw Barlow,Impact,sans-serif;text-align:center}
+.tok span{margin-top:.6cqw;font-size:3.15cqw;line-height:1.12;font-weight:600;color:#fff;text-align:center;text-shadow:0 1px 3px rgba(0,0,0,.85);transform:translateX(var(--dx,0))}
 .bench{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .bench span{background:#fff;border-radius:999px;padding:4px 10px;font-size:13px}
 .bench span b:not(:only-child){margin-right:6px}
