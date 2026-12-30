@@ -54,7 +54,7 @@ td{padding:8px 10px;border-bottom:1px solid #EFEFEA;white-space:nowrap}
 tr:last-child td{border-bottom:0}
 .pill{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;background:#EFEFEA;color:var(--muted);margin-left:6px}
 .pill.gold{background:var(--gold-soft);color:#6E540A}
-.empty{background:var(--card);border:1px dashed #CFCFC7;border-radius:14px;padding:28px;color:var(--muted)}
+.empty{background:var(--card);border:1px dashed #CFCFC7;border-radius:14px;padding:28px;color:var(--muted);margin-bottom:16px}
 .err{background:#FBE9E5;color:#7A2414;border-radius:12px;padding:10px 12px;margin:12px 0;display:none}
 .login{max-width:380px;margin:12vh auto 0;padding:0 24px}
 .login h1{font-size:56px}
@@ -460,7 +460,7 @@ function scatter(points, opts = {}) {
   const box = el('div', { class: 'chart' });
   const tip = el('div', { class: 'tip' });
   const niceTop = (v) => { const raw = Math.max(v, 1e-9), pow = 10 ** Math.floor(Math.log10(raw / 4)), f = raw / 4 / pow; const st = (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * pow; return { max: Math.ceil(raw / st) * st, step: st }; };
-  const X = niceTop(Math.max(...points.map((q) => q.x)) || 1), Y = niceTop(Math.max(...points.map((q) => q.y)) || 1);
+  const X = niceTop(Math.max(opts.xMin || 1, ...points.map((q) => q.x))), Y = niceTop(Math.max(opts.yMin || 1, ...points.map((q) => q.y)));
   const x = (v) => L + ((W - L - R) * v) / X.max, y = (v) => T + (H - T - B) * (1 - v / Y.max);
   const ns = 'http://www.w3.org/2000/svg';
   const svg = document.createElementNS(ns, 'svg');
@@ -505,7 +505,22 @@ function strength(r) {
 async function moneyView() {
   const m = await load('admin_money', { p_include_test: includeTest, p_months: 12 });
   const out = [el('h1', { text: 'Money' }), el('p', { class: 'lead', text: 'What clubs collected through ReadyUp, ReadyUp\u2019s fees and failed debits. Each currency is shown on its own; nothing is converted. Player totals are amounts only, never names.' })];
-  if (!m.currencies.length) out.push(el('div', { class: 'empty', text: 'No collections yet. Amounts appear here after the first club collects through Mollie.' }));
+  // No collections yet: show the charts anyway, empty, in the clubs' currency.
+  const empty = !m.currencies.length;
+  if (empty) {
+    const counts = {};
+    for (const c of m.clubs) counts[c.currency] = (counts[c.currency] || 0) + 1;
+    const cur = Object.keys(counts).sort((a, b) => counts[b] - counts[a])[0] || 'EUR';
+    m.currencies = [{ currency: cur, collected_cents: 0, fee_cents: 0, collections: 0, failed_cents: 0, failed: 0, reversed_cents: 0, reversed: 0, scheduled_cents: 0 }];
+    if (!m.months.some((x) => x.currency === cur)) {
+      const now = new Date();
+      m.months = Array.from({ length: 12 }, (_, i) => {
+        const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 11 + i, 1));
+        return { month: d.toISOString().slice(0, 10), currency: cur, collected_cents: 0, fee_cents: 0, failed_cents: 0, collections: 0, debits: 0, failed: 0, paying_players: 0 };
+      });
+    }
+    out.push(el('div', { class: 'empty', text: 'No collections yet: the charts below stay empty until the first club collects through Mollie.' }));
+  }
   const COLORS = ['#A57F12', '#2F5F9A', '#B5432A', '#2E7A4B', '#6B4FA0', '#5E6B73'];
   for (const c of m.currencies) {
     const cur = c.currency;
@@ -534,7 +549,7 @@ async function moneyView() {
       chart(labels, [
         { name: 'Collected', color: '#A57F12', type: 'bar', values: months.map((x) => x.collected_cents), fmt },
         { name: 'ReadyUp fee', color: '#2F5F9A', type: 'bar', values: months.map((x) => x.fee_cents), fmt },
-      ], { yFmt: axis, wide: true, label: `Income per month in ${cur}` })));
+      ], { yFmt: axis, wide: true, label: `Income per month in ${cur}`, minMax: 10000 })));
 
     out.push(el('div', { class: 'grid' },
       card('Total collected so far', 'Running total over the last 12 months.',
@@ -542,39 +557,40 @@ async function moneyView() {
         chart(labels, [
           { name: 'Collected', color: '#A57F12', values: cumulative, fmt },
           { name: 'ReadyUp fee', color: '#2F5F9A', values: cumulativeFee, fmt },
-        ], { yFmt: axis })),
+        ], { yFmt: axis, minMax: 10000 })),
       card('Average per paying player', 'Collected that month divided by the players who paid that month.',
         chart(labels, [{ name: 'Per paying player', color: '#A57F12', values: months.map((x) => (x.paying_players ? x.collected_cents / x.paying_players : null)), fmt }],
-          { yFmt: axis, tipExtra: (i) => `${n(months[i].paying_players)} players paid` }))));
+          { yFmt: axis, minMax: 5000, tipExtra: (i) => `${n(months[i].paying_players)} players paid` }))));
 
     const sizePoints = clubs.filter((x) => x.members > 0).map((x) => ({ x: x.members, y: x.collected_cents / x.members, label: x.name }));
     const fit = trend(sizePoints);
     out.push(el('div', { class: 'grid' },
       card('Collected per club', 'Everything collected since the club started.',
-        clubs.length ? hbars(clubs.slice(0, 15).map((x) => ({ label: x.name, value: x.collected_cents })), fmt) : el('p', { class: 'note', text: 'No club has collected yet.' })),
+        hbars((clubs.length ? clubs : m.clubs.filter((x) => x.currency === cur && !x.closed)).slice(0, 15).map((x) => ({ label: x.name, value: x.collected_cents })), fmt)),
       card('Collected per member, by club', 'Total collected divided by the club\u2019s current members.',
-        clubs.length ? hbars([...sizePoints].sort((a, b) => b.y - a.y).slice(0, 15).map((q) => ({ label: q.label, value: q.y })), fmt) : el('p', { class: 'note', text: 'No club has collected yet.' }))));
+        hbars(clubs.length ? [...sizePoints].sort((a, b) => b.y - a.y).slice(0, 15).map((q) => ({ label: q.label, value: q.y })) : m.clubs.filter((x) => x.currency === cur && !x.closed).slice(0, 15).map((x) => ({ label: x.name, value: 0 })), fmt))));
 
     out.push(el('div', { class: 'grid' },
       card('Does club size change income per member?', sizePoints.length >= 3 && fit
         ? `Each dot is a club; the dashed line is the trend. r = ${fit.r.toFixed(2)} over ${sizePoints.length} clubs: ${strength(fit.r)}.${sizePoints.length < 10 ? ' Too few clubs to be sure.' : ''}`
         : 'Each dot is a club. A trend needs at least 3 clubs that collect.',
-        sizePoints.length ? scatter(sizePoints, { yFmt: axis, xTitle: 'Members in the club', label: 'Collected per member against club size' }) : el('p', { class: 'note', text: 'No club has collected yet.' })),
+        scatter(sizePoints, { yFmt: axis, xTitle: 'Members in the club', label: 'Collected per member against club size', xMin: 50, yMin: 5000 })),
       card('What players paid in total', 'Players by their total paid so far. Amounts only: no names or codes.', (() => {
         const unit = DEC0.has(cur) ? 1 : 100;
         const edges = [0, 10, 25, 50, 100, 250, 500];
         const names = edges.map((e, i) => (i === 0 ? `< ${axis(edges[1] * unit)}` : i < edges.length - 1 ? `${axis(e * unit)}–${n(edges[i + 1])}` : `${axis(e * unit)}+`));
         const counts = edges.map((e, i) => players.filter((v) => v >= e * unit && (i === edges.length - 1 || v < edges[i + 1] * unit)).length);
-        return payingAll ? chart(names, [{ name: 'Players', color: '#A57F12', type: 'bar', values: counts }]) : el('p', { class: 'note', text: 'No player has paid yet.' });
+        return chart(names, [{ name: 'Players', color: '#A57F12', type: 'bar', values: counts }], { minMax: 4 });
       })())));
 
     const top = clubs.slice(0, 6).map((x) => x.name);
     const cm = m.club_months.filter((x) => x.currency === cur);
     out.push(el('div', { class: 'grid' },
-      card('Collected per month, by club', `The ${top.length} clubs that collected most.`,
+      card('Collected per month, by club', top.length ? `The ${top.length} clubs that collected most.` : 'The clubs that collected most (none yet).',
         legend(top.map((t, i) => [t, COLORS[i]])),
         top.length ? chart(labels, top.map((t, i) => ({ name: t, color: COLORS[i], fmt,
-          values: months.map((mo) => { const r = cm.find((x) => x.club === t && x.month === mo.month); return r ? r.collected_cents : 0; }) })), { yFmt: axis }) : el('p', { class: 'note', text: 'No club has collected yet.' })),
+          values: months.map((mo) => { const r = cm.find((x) => x.club === t && x.month === mo.month); return r ? r.collected_cents : 0; }) })), { yFmt: axis, minMax: 10000 })
+          : chart(labels, [{ name: 'Collected', color: '#A57F12', values: months.map(() => 0), fmt }], { yFmt: axis, minMax: 10000 })),
       card('Failed debits', 'Share of debits that failed or were reversed by the player\u2019s bank, per month.',
         chart(labels, [{ name: 'Failed or reversed', color: '#B5432A', values: months.map((x) => (x.debits ? (100 * x.failed) / x.debits : null)), fmt: (v) => `${v.toFixed(1)}%` }],
           { minMax: 10, yFmt: (v) => `${+v.toFixed(1)}%`, tipExtra: (i) => `${n(months[i].failed)} of ${n(months[i].debits)} debits` }))));
