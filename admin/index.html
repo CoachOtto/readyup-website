@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ReadyUp · admin</title>
+<link rel="icon" href="/favicon.png">
+<style>
+@font-face{font-family:Barlow;src:url(/fonts/BarlowCondensed_800ExtraBold.woff2) format('woff2');font-weight:800;font-display:swap}
+@font-face{font-family:Inter;src:url(/fonts/Inter_400Regular.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url(/fonts/Inter_600SemiBold.woff2) format('woff2');font-weight:600;font-display:swap}
+:root{--ink:#161614;--muted:#66665F;--faint:#9A9A92;--line:#E3E3DD;--bg:#F6F6F2;--card:#fff;--gold:#A57F12;--gold-soft:#F4ECD3;--blue:#2F5F9A;--red:#B5432A;--green:#2E7A4B}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif}
+[hidden]{display:none!important}
+button,input,select{font:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+header{background:#141414;color:#F2F2EE}
+.bar{max-width:1180px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.logo{font:800 30px/1 Barlow,'Arial Narrow',sans-serif;text-transform:uppercase;letter-spacing:.01em;margin-right:auto}
+.logo span{color:#D4AF37}.logo small{font:600 13px Inter,sans-serif;text-transform:none;color:#A8A8A0;margin-left:10px;letter-spacing:0}
+.who{color:#A8A8A0;font-size:13px}
+.toggle{display:flex;align-items:center;gap:8px;font-size:13px;color:#DADAD4}
+.ghost{background:none;border:1px solid #4A4A45;color:#F2F2EE;border-radius:999px;padding:6px 14px;cursor:pointer;font-size:13px}
+nav{border-top:1px solid #2A2A27}
+nav .bar{padding-top:0;padding-bottom:0;gap:4px}
+nav button{background:none;border:0;color:#A8A8A0;padding:12px 14px;cursor:pointer;border-bottom:3px solid transparent;font-weight:600}
+nav button[aria-selected=true]{color:#fff;border-bottom-color:#D4AF37}
+main{max-width:1180px;margin:0 auto;padding:28px 24px 64px}
+h1{font:800 40px/1 Barlow,'Arial Narrow',sans-serif;text-transform:uppercase;margin:0 0 6px}
+h2{font-size:17px;margin:0 0 4px}
+.lead{color:var(--muted);margin:0 0 22px;max-width:70ch}
+.note{color:var(--muted);font-size:13px;margin:8px 0 0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-bottom:22px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.tile b{display:block;font:800 34px/1.05 Barlow,'Arial Narrow',sans-serif}
+.tile span{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(460px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 14px;margin-bottom:16px;min-width:0}
+.card .sub{color:var(--muted);font-size:13px;margin:0 0 12px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin:0 0 6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.chart{position:relative}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.tip{position:absolute;pointer-events:none;background:#141414;color:#fff;font-size:12px;line-height:1.45;padding:7px 9px;border-radius:8px;white-space:nowrap;transform:translate(-50%,0);display:none;z-index:2}
+table{border-collapse:collapse;width:100%;font-size:14px}
+.scroll{overflow-x:auto}
+th{text-align:left;color:var(--muted);font-weight:600;font-size:12.5px;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap;cursor:pointer;user-select:none}
+th.num,td.num{text-align:right;font-variant-numeric:tabular-nums}
+td{padding:8px 10px;border-bottom:1px solid #EFEFEA;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.pill{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;background:#EFEFEA;color:var(--muted);margin-left:6px}
+.pill.gold{background:var(--gold-soft);color:#6E540A}
+.empty{background:var(--card);border:1px dashed #CFCFC7;border-radius:14px;padding:28px;color:var(--muted)}
+.err{background:#FBE9E5;color:#7A2414;border-radius:12px;padding:10px 12px;margin:12px 0;display:none}
+.login{max-width:380px;margin:12vh auto 0;padding:0 24px}
+.login h1{font-size:56px}
+.login label{display:block;font-weight:600;font-size:14px;margin:16px 0 6px}
+.login input{width:100%;padding:12px 14px;border:1px solid #CFCFC7;border-radius:12px;background:#fff}
+.primary{margin-top:20px;width:100%;padding:13px;border:0;border-radius:999px;background:#141414;color:#fff;font-weight:600;cursor:pointer}
+.secondary{margin-top:10px;width:100%;padding:12px;border:1px solid #CFCFC7;border-radius:999px;background:#fff;cursor:pointer;font-weight:600}
+.primary[disabled]{opacity:.6}
+.row{display:flex;gap:10px;align-items:end;flex-wrap:wrap}
+.row input,.row select{padding:9px 12px;border:1px solid #CFCFC7;border-radius:10px;background:#fff}
+.row button{padding:9px 16px;border:0;border-radius:999px;background:#141414;color:#fff;font-weight:600;cursor:pointer}
+.hbar{display:grid;grid-template-columns:minmax(90px,180px) 1fr 44px;gap:10px;align-items:center;font-size:14px;margin:6px 0}
+.note-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px}
+.note-card.pinned{border-color:#D9C27A;background:#FFFCF2}
+.note-card .meta{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--muted);margin-bottom:6px;flex-wrap:wrap}
+.note-card .meta b{color:var(--ink)}
+.note-card .body{white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+.note-card .acts{margin-left:auto;display:flex;gap:12px}
+.linkbtn{background:none;border:0;padding:0;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:13px}
+textarea{width:100%;min-height:110px;padding:12px 14px;border:1px solid #CFCFC7;border-radius:12px;background:#fff;font:inherit;resize:vertical}
+.hbar div{height:10px;border-radius:0 4px 4px 0;background:var(--gold)}
+.hbar span:last-child{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+@media (max-width:620px){.grid{grid-template-columns:1fr}.tile b{font-size:28px}}
+</style>
+</head>
+<body>
+<section id="login" class="login" hidden>
+  <h1>Ready<span style="color:#A57F12">Up</span></h1>
+  <p class="lead">Admin. For Otto and Ivo only.</p>
+  <form id="form">
+    <label for="email">Email</label>
+    <input id="email" type="email" autocomplete="username" required>
+    <label for="password">Password</label>
+    <input id="password" type="password" autocomplete="current-password" required>
+    <button class="primary" id="signin" type="submit">Log in</button>
+  </form>
+  <button class="secondary" id="useapp" type="button" hidden>Use my ReadyUp app login</button>
+  <p class="note">Signed in with Google or Apple? Log in to the <a href="/app/">ReadyUp app</a> first, then come back and use your app login.</p>
+  <div class="err" id="loginerr" role="alert"></div>
+</section>
+
+<div id="shell" hidden>
+  <header>
+    <div class="bar">
+      <div class="logo">Ready<span>Up</span><small>Admin</small></div>
+      <label class="toggle"><input id="test" type="checkbox"> Include test clubs</label>
+      <span class="who" id="who"></span>
+      <button class="ghost" id="logout" type="button">Log out</button>
+    </div>
+    <nav><div class="bar" role="tablist">
+      <button role="tab" data-tab="growth" aria-selected="true">Growth</button>
+      <button role="tab" data-tab="attendance" aria-selected="false">Attendance</button>
+      <button role="tab" data-tab="money" aria-selected="false">Money</button>
+      <button role="tab" data-tab="home" aria-selected="false">Home club</button>
+      <button role="tab" data-tab="notes" aria-selected="false">Notes</button>
+    </div></nav>
+  </header>
+  <main>
+    <div class="err" id="err" role="alert"></div>
+    <section id="view"></section>
+  </main>
+</div>
+
+<script>
+(() => {
+'use strict';
+const API = 'https://bbhygkwphpoxjmnoqdsu.supabase.co';
+const KEY = 'sb_publishable_5Z0HmsUOBe7eXeJgJlvp6w_GJsGczkt';
+const APP_KEY = 'sb-bbhygkwphpoxjmnoqdsu-auth-token';
+const OWN_KEY = 'readyup.admin.session';
+const $ = (id) => document.getElementById(id);
+const store = { get(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch { return null; } }, set(k, v) { try { v ? localStorage.setItem(k, JSON.stringify(v)) : localStorage.removeItem(k); } catch {} } };
+let session = null;
+let tab = (location.hash || '#growth').slice(1);
+if (!['growth', 'attendance', 'money', 'home', 'notes'].includes(tab)) tab = 'growth';
+let includeTest = store.get('readyup.admin.test') === true;
+let homeClubPick = null;
+const cache = {};
+
+// ---------- login ----------
+async function refresh(s, key) {
+  if (!s || !s.refresh_token) return null;
+  if (s.expires_at && s.expires_at * 1000 > Date.now() + 60000) return s;
+  const r = await fetch(`${API}/auth/v1/token?grant_type=refresh_token`, { method: 'POST', headers: { apikey: KEY, 'content-type': 'application/json' }, body: JSON.stringify({ refresh_token: s.refresh_token }) });
+  if (!r.ok) { store.set(key, null); return null; }
+  const n = await r.json();
+  if (!n.expires_at) n.expires_at = Math.floor(Date.now() / 1000) + (n.expires_in || 3600);
+  store.set(key, n);
+  return n;
+}
+async function current() {
+  if (session && session.expires_at * 1000 > Date.now() + 60000) return session;
+  const key = session && session.__key ? session.__key : OWN_KEY;
+  const s = await refresh(store.get(key), key);
+  if (s) s.__key = key;
+  session = s;
+  return s;
+}
+async function rpc(name, args = {}) {
+  const s = await current();
+  if (!s) { showLogin(); throw new Error('Your login has expired. Log in again.'); }
+  const r = await fetch(`${API}/rest/v1/rpc/${name}`, { method: 'POST', headers: { apikey: KEY, authorization: `Bearer ${s.access_token}`, 'content-type': 'application/json' }, body: JSON.stringify(args) });
+  const j = await r.json().catch(() => null);
+  if (!r.ok) throw new Error((j && j.message) || `Request failed (${r.status})`);
+  return j;
+}
+function showLogin(msg) {
+  $('shell').hidden = true; $('login').hidden = false;
+  $('useapp').hidden = !store.get(APP_KEY);
+  if (msg) { $('loginerr').textContent = msg; $('loginerr').style.display = 'block'; }
+}
+async function enter(s, key) {
+  s.__key = key; session = s;
+  let ok = false;
+  try { ok = (await rpc('am_platform_admin')) === true; } catch {}
+  if (!ok) {
+    if (key === OWN_KEY) store.set(OWN_KEY, null);
+    session = null;
+    showLogin(`${(s.user && s.user.email) || 'This account'} is not a ReadyUp admin.`);
+    return;
+  }
+  store.set('readyup.admin.key', key);
+  $('login').hidden = true; $('shell').hidden = false;
+  $('who').textContent = (s.user && s.user.email) || '';
+  $('test').checked = includeTest;
+  render();
+}
+$('form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  $('loginerr').style.display = 'none';
+  $('signin').disabled = true;
+  try {
+    const r = await fetch(`${API}/auth/v1/token?grant_type=password`, { method: 'POST', headers: { apikey: KEY, 'content-type': 'application/json' }, body: JSON.stringify({ email: $('email').value.trim(), password: $('password').value }) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.error_description || j.msg || 'Wrong email or password.');
+    if (!j.expires_at) j.expires_at = Math.floor(Date.now() / 1000) + (j.expires_in || 3600);
+    store.set(OWN_KEY, j);
+    $('password').value = '';
+    await enter(j, OWN_KEY);
+  } catch (err) { $('loginerr').textContent = err.message; $('loginerr').style.display = 'block'; }
+  $('signin').disabled = false;
+});
+$('useapp').addEventListener('click', async () => {
+  const s = await refresh(store.get(APP_KEY), APP_KEY);
+  if (!s) return showLogin('Your app login has expired. Log in to the app again.');
+  await enter(s, APP_KEY);
+});
+$('logout').addEventListener('click', () => {
+  // Only this page's own login is forgotten; an app login stays (log out of the app there).
+  store.set(OWN_KEY, null); store.set('readyup.admin.key', null); session = null;
+  Object.keys(cache).forEach((k) => delete cache[k]);
+  showLogin();
+});
+$('test').addEventListener('change', () => { includeTest = $('test').checked; store.set('readyup.admin.test', includeTest); Object.keys(cache).forEach((k) => delete cache[k]); homeClubPick = null; render(); });
+document.querySelectorAll('nav button').forEach((b) => b.addEventListener('click', () => { tab = b.dataset.tab; history.replaceState(null, '', '#' + tab); render(); }));
+
+// ---------- helpers ----------
+const nf = new Intl.NumberFormat('en-GB');
+const n = (v) => nf.format(v || 0);
+const pct = (a, b) => (b ? `${Math.round((1000 * a) / b) / 10}%` : '–');
+const ratio = (a, b) => (b ? a / b : null);
+const DEC0 = new Set(['JPY', 'ISK']);
+const SYM = { EUR: '€', GBP: '£', USD: '$', JPY: '¥' };
+function money(cents, cur = 'EUR') {
+  const dec = DEC0.has(cur) ? 0 : 2;
+  const v = dec ? cents / 100 : cents;
+  const s = v.toLocaleString('en-GB', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+  return SYM[cur] ? `${SYM[cur]}${s}` : `${cur} ${s}`;
+}
+const fmtWeek = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+/** Weeks that have ended: the current week is still filling up and would look like a drop. */
+const doneWeeks = (weeks) => weeks.filter((w) => new Date(w.week + 'T00:00:00Z').getTime() + 7 * 864e5 <= Date.now());
+const fmtMonth = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { month: 'short', year: '2-digit' });
+function el(tag, attrs = {}, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === 'class') e.className = v; else if (k === 'text') e.textContent = v; else if (k === 'html') e.innerHTML = v; else e.setAttribute(k, v);
+  }
+  for (const k of kids.flat()) if (k != null) e.append(k.nodeType ? k : document.createTextNode(String(k)));
+  return e;
+}
+const tile = (value, label) => el('div', { class: 'tile' }, el('b', { text: value }), el('span', { text: label }));
+const card = (title, sub, ...kids) => el('div', { class: 'card' }, el('h2', { text: title }), sub ? el('p', { class: 'sub', text: sub }) : null, ...kids);
+const legend = (items) => el('div', { class: 'legend' }, items.map(([name, color]) => el('span', {}, el('i', { style: `background:${color}` }), name)));
+
+// A sortable table. cols: [label, value(row), {num, fmt}]
+function table(cols, rows, sortIndex = null) {
+  let sort = sortIndex, dir = -1;
+  const wrap = el('div', { class: 'scroll' });
+  const draw = () => {
+    const sorted = sort == null ? rows : [...rows].sort((a, b) => {
+      const x = cols[sort][1](a), y = cols[sort][1](b);
+      if ((x == null) !== (y == null)) return x == null ? 1 : -1;
+      return (typeof x === 'string' ? x.localeCompare(y, 'en', { numeric: true }) : x < y ? -1 : x > y ? 1 : 0) * dir;
+    });
+    const t = el('table', {},
+      el('thead', {}, el('tr', {}, cols.map(([label, , o = {}], i) => {
+        const th = el('th', { class: o.num ? 'num' : '', scope: 'col', title: 'Sort' }, label + (sort === i ? (dir < 0 ? ' ↓' : ' ↑') : ''));
+        th.addEventListener('click', () => { dir = sort === i ? -dir : -1; sort = i; draw(); });
+        return th;
+      }))),
+      el('tbody', {}, sorted.map((r) => el('tr', {}, cols.map(([, get, o = {}]) => {
+        const v = get(r);
+        const shown = o.fmt ? o.fmt(v, r) : v == null ? '–' : v;
+        return el('td', { class: o.num ? 'num' : '' }, shown && shown.nodeType ? shown : String(shown));
+      })))));
+    wrap.replaceChildren(t);
+  };
+  draw();
+  return wrap;
+}
+
+// Line and bar chart in SVG with a hover tooltip. series: [{name, color, values, type:'line'|'bar', fmt, dashedWhere(i)}]
+function chart(labels, series, opts = {}) {
+  const W = opts.wide ? 1100 : 600, H = opts.height || (opts.wide ? 280 : 250), L = 56, R = 10, T = 12, B = 30;
+  const box = el('div', { class: 'chart' });
+  const tip = el('div', { class: 'tip' });
+  const all = series.flatMap((s) => s.values.filter((v) => v != null));
+  // A round axis: steps of 1, 2, 2.5 or 5 times a power of ten.
+  const raw = Math.max(opts.minMax || 1, ...all);
+  const pow = 10 ** Math.floor(Math.log10(raw / 4)), f = raw / 4 / pow;
+  const stepV = opts.max != null ? opts.max / 4 : (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * pow;
+  const max = opts.max != null ? opts.max : Math.ceil(raw / stepV) * stepV;
+  const ticks = Math.round(max / stepV);
+  const x = (i) => L + (labels.length === 1 ? (W - L - R) / 2 : (i * (W - L - R)) / (labels.length - 1));
+  const bw = Math.max(3, Math.min(26, ((W - L - R) / labels.length) * 0.62) / series.filter((s) => s.type === 'bar').length);
+  const xb = (i) => L + ((i + 0.5) * (W - L - R)) / labels.length;
+  const usesBars = series.some((s) => s.type === 'bar');
+  const px = usesBars ? xb : x;
+  const y = (v) => T + (H - T - B) * (1 - v / max);
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.setAttribute('role', 'img');
+  svg.setAttribute('aria-label', opts.label || series.map((s) => s.name).join(', '));
+  const add = (tag, a) => { const e = document.createElementNS(ns, tag); for (const k in a) e.setAttribute(k, a[k]); svg.append(e); return e; };
+  const yf = opts.yFmt || ((v) => n(Math.round(v)));
+  for (let k = 0; k <= ticks; k++) {
+    const v = stepV * k, yy = y(v);
+    add('line', { x1: L, x2: W - R, y1: yy, y2: yy, stroke: k ? '#EFEFEA' : '#CFCFC7', 'stroke-width': 1 });
+    add('text', { x: L - 8, y: yy + 4, 'text-anchor': 'end', 'font-size': 13, fill: '#7C7C75' }).textContent = yf(v);
+  }
+  const step = Math.ceil(labels.length / 7);
+  labels.forEach((lab, i) => {
+    const last = i === labels.length - 1 && (labels.length - 1) % step >= step * 0.75;
+    if (i % step === 0 || last) add('text', { x: px(i), y: H - 8, 'text-anchor': 'middle', 'font-size': 13, fill: '#7C7C75' }).textContent = lab;
+  });
+  const bars = series.filter((s) => s.type === 'bar');
+  bars.forEach((s, bi) => s.values.forEach((v, i) => {
+    if (v == null || v <= 0) return;
+    const cx = xb(i) + (bi - (bars.length - 1) / 2) * (bw + 2);
+    const top = y(v), h = y(0) - top, r = Math.min(4, bw / 2, h);
+    add('path', { d: `M${cx - bw / 2},${y(0)}V${top + r}q0,-${r} ${r},-${r}h${bw - 2 * r}q${r},0 ${r},${r}V${y(0)}Z`, fill: s.color });
+  }));
+  series.filter((s) => s.type !== 'bar').forEach((s) => {
+    let seg = [];
+    const flush = (dashed) => { if (seg.length > 1) add('polyline', { points: seg.join(' '), fill: 'none', stroke: s.color, 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-dasharray': dashed ? '4 4' : '' }); };
+    // Solid where the point is publishable, dashed where it rests on too few teams.
+    let prev = null;
+    s.values.forEach((v, i) => {
+      if (v == null) { flush(prev); seg = []; prev = null; return; }
+      const dashed = s.dashedWhere ? s.dashedWhere(i) : false;
+      if (prev !== null && dashed !== prev) { seg.push(`${px(i)},${y(v)}`); flush(prev); seg = []; }
+      seg.push(`${px(i)},${y(v)}`); prev = dashed;
+    });
+    flush(prev);
+    s.values.forEach((v, i) => { if (v != null && labels.length <= 40) add('circle', { cx: px(i), cy: y(v), r: 3.5, fill: s.color, stroke: '#fff', 'stroke-width': 2 }); });
+  });
+  const guide = add('line', { x1: 0, x2: 0, y1: T, y2: H - B, stroke: '#9A9A92', 'stroke-width': 1, visibility: 'hidden' });
+  const hit = add('rect', { x: L, y: T, width: W - L - R, height: H - T - B, fill: 'transparent' });
+  const move = (ev) => {
+    const r = svg.getBoundingClientRect();
+    const sx = ((ev.clientX - r.left) / r.width) * W;
+    let best = 0, bd = Infinity;
+    labels.forEach((_, i) => { const dd = Math.abs(px(i) - sx); if (dd < bd) { bd = dd; best = i; } });
+    guide.setAttribute('x1', px(best)); guide.setAttribute('x2', px(best)); guide.setAttribute('visibility', 'visible');
+    tip.replaceChildren(el('b', { text: (opts.tipLabels || labels)[best] }));
+    series.forEach((s) => tip.append(el('br'), el('span', { style: `color:${s.color === '#2F5F9A' ? '#9DBDE6' : s.color === '#B5432A' ? '#F0A491' : '#E8C766'}`, text: '■ ' }), `${s.name}: ${s.values[best] == null ? '–' : (s.fmt || yf)(s.values[best], best)}`));
+    if (opts.tipExtra) tip.append(el('br'), opts.tipExtra(best));
+    tip.style.display = 'block';
+    tip.style.left = `${(px(best) / W) * r.width}px`;
+    tip.style.top = `${(T / H) * r.height + 4}px`;
+  };
+  hit.addEventListener('mousemove', move);
+  hit.addEventListener('mouseleave', () => { tip.style.display = 'none'; guide.setAttribute('visibility', 'hidden'); });
+  box.append(svg, tip);
+  return box;
+}
+function hbars(items, fmt = n) {
+  const max = Math.max(1, ...items.map((i) => i.value));
+  return el('div', {}, items.map((i) => el('div', { class: 'hbar' }, el('span', { text: i.label }), el('div', { style: `width:${Math.max(2, (100 * i.value) / max)}%` }), el('span', { text: fmt(i.value) }))));
+}
+
+// ---------- views ----------
+async function load(name, args) {
+  const k = name + JSON.stringify(args);
+  if (!cache[k]) cache[k] = rpc(name, args).catch((e) => { delete cache[k]; throw e; });
+  return cache[k];
+}
+async function render() {
+  document.querySelectorAll('nav button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === tab)));
+  const view = $('view');
+  $('err').style.display = 'none';
+  view.replaceChildren(el('p', { class: 'lead', text: 'Loading…' }));
+  try {
+    const out = await ({ growth: growthView, attendance: attendanceView, money: moneyView, home: homeView, notes: notesView })[tab]();
+    view.replaceChildren(...out);
+  } catch (err) {
+    view.replaceChildren();
+    $('err').textContent = err.message; $('err').style.display = 'block';
+  }
+}
+
+async function growthView() {
+  const g = await load('admin_growth', { p_include_test: includeTest, p_weeks: 26 });
+  const t = g.totals;
+  g.weeks = doneWeeks(g.weeks);
+  const labels = g.weeks.map((w) => fmtWeek(w.week));
+  return [
+    el('h1', { text: 'Growth' }),
+    el('p', { class: 'lead', text: `Real clubs and people only: demo clubs never count${includeTest ? '; test clubs are included' : ', test clubs are left out'}. Updated ${new Date(g.generated_at).toLocaleString('en-GB')}.` }),
+    el('div', { class: 'tiles' },
+      tile(n(t.clubs), 'clubs'), tile(n(t.teams), `teams (${t.adult_teams} adult, ${t.youth_teams} youth)`), tile(n(t.members), 'members'),
+      tile(n(t.active_28d), 'answered in the last 28 days'), tile(n(t.mollie_connected), 'clubs with Mollie'), tile(n(t.valid_mandates), 'linked bank accounts')),
+    el('div', { class: 'grid' },
+      card('People using ReadyUp each week', 'Members who answered at least once that week, and members who joined.',
+        legend([['Active members', '#A57F12'], ['New members', '#2F5F9A']]),
+        chart(labels, [
+          { name: 'New members', color: '#2F5F9A', type: 'bar', values: g.weeks.map((w) => w.new_members) },
+          { name: 'Active members', color: '#A57F12', values: g.weeks.map((w) => w.active_users) },
+        ], { tipLabels: g.weeks.map((w) => `Week of ${fmtWeek(w.week)}`) })),
+      card('Sessions each week', 'Trainings and matches in real teams, cancelled ones left out.',
+        chart(labels, [{ name: 'Sessions', color: '#A57F12', type: 'bar', values: g.weeks.map((w) => w.sessions) }], { tipLabels: g.weeks.map((w) => `Week of ${fmtWeek(w.week)}`) }))),
+    card('Clubs', 'Rate is ReadyUp\u2019s fee today. Click a column to sort.', table([
+        ['Club', (c) => c.name, { fmt: (v, c) => el('span', {}, v, c.home ? el('span', { class: 'pill gold', text: 'home' }) : null, c.test ? el('span', { class: 'pill', text: 'test' }) : null, c.closed ? el('span', { class: 'pill', text: 'closed' }) : null) }],
+        ['Since', (c) => c.since],
+        ['Teams', (c) => c.teams, { num: true }],
+        ['Members', (c) => c.members, { num: true }],
+        ['Active 28d', (c) => c.active_28d, { num: true }],
+        ['Rate', (c) => Number(c.rate), { num: true, fmt: (v) => `${v}%` }],
+        ['Mollie', (c) => (c.mollie ? 'Yes' : 'No')],
+        ['Currency', (c) => c.currency],
+      ], g.clubs)),
+    el('div', { class: 'grid' },
+      card('Teams per sport', null, g.sports.length ? hbars(g.sports.map((s) => ({ label: s.sport.replace(/_/g, ' '), value: s.teams }))) : el('p', { class: 'note', text: 'No teams yet.' })),
+      el('div')),
+  ];
+}
+
+async function attendanceView() {
+  const a = await load('admin_attendance', { p_include_test: includeTest, p_weeks: 26 });
+  const t = a.totals;
+  if (!t.player_sessions) return [el('h1', { text: 'Attendance' }), el('div', { class: 'empty', text: 'No played sessions with closed marking yet. Figures appear here once real teams have trained.' })];
+  a.weeks = doneWeeks(a.weeks);
+  const labels = a.weeks.map((w) => fmtWeek(w.week));
+  const few = (k) => k < a.min_teams_to_publish;
+  const tw = a.team_weeks;
+  return [
+    el('h1', { text: 'Attendance' }),
+    el('p', { class: 'lead', text: `Anonymous and aggregated over every real club: no club, team or person is named. A figure may only be published when it rests on at least ${a.min_teams_to_publish} teams (Privacy policy); dashed lines rest on fewer.` }),
+    el('div', { class: 'tiles' },
+      tile(pct(t.came, t.player_sessions), 'came (incl. late)'),
+      tile(pct(t.player_sessions - t.no_reply, t.player_sessions), 'answered in time'),
+      tile(pct(t.no_show, t.player_sessions), 'said Yes, did not come'),
+      tile(a.median_answer_hours == null ? '–' : `${a.median_answer_hours} h`, 'median answer before start'),
+      tile(n(t.teams), 'teams counted'), tile(n(t.player_sessions), 'player-sessions')),
+    el('div', { class: 'grid' },
+      card('Attendance by week', 'Share of expected players who came; dashed where fewer than 10 teams played.',
+        legend([['Came', '#A57F12'], ['No answer', '#2F5F9A'], ['No-show', '#B5432A']]),
+        chart(labels, [
+          { name: 'Came', color: '#A57F12', values: a.weeks.map((w) => (w.player_sessions ? (100 * w.came) / w.player_sessions : null)), dashedWhere: (i) => few(a.weeks[i].teams), fmt: (v) => `${v.toFixed(1)}%` },
+          { name: 'No answer', color: '#2F5F9A', values: a.weeks.map((w) => (w.player_sessions ? (100 * w.no_reply) / w.player_sessions : null)), dashedWhere: (i) => few(a.weeks[i].teams), fmt: (v) => `${v.toFixed(1)}%` },
+          { name: 'No-show', color: '#B5432A', values: a.weeks.map((w) => (w.player_sessions ? (100 * w.no_show) / w.player_sessions : null)), dashedWhere: (i) => few(a.weeks[i].teams), fmt: (v) => `${v.toFixed(1)}%` },
+        ], { max: 100, yFmt: (v) => `${Math.round(v)}%`, tipLabels: a.weeks.map((w) => `Week of ${fmtWeek(w.week)}`), tipExtra: (i) => `${a.weeks[i].teams} teams` })),
+      card('Since a team started with ReadyUp', 'Attendance by the team\u2019s week in ReadyUp (week 1 = its first played session; 26 = week 26 and later).',
+        legend([['Came', '#A57F12'], ['No answer', '#2F5F9A']]),
+        chart(tw.map((x) => String(x.team_week)), [
+          { name: 'Came', color: '#A57F12', values: tw.map((x) => (100 * x.came) / x.player_sessions), dashedWhere: (i) => !tw[i].publishable, fmt: (v) => `${v.toFixed(1)}%` },
+          { name: 'No answer', color: '#2F5F9A', values: tw.map((x) => (100 * x.no_reply) / x.player_sessions), dashedWhere: (i) => !tw[i].publishable, fmt: (v) => `${v.toFixed(1)}%` },
+        ], { max: 100, yFmt: (v) => `${Math.round(v)}%`, tipLabels: tw.map((x) => `Team week ${x.team_week}`), tipExtra: (i) => `${tw[i].teams} teams${tw[i].publishable ? '' : ' (too few to publish)'}` }))),
+    el('div', { class: 'grid' },
+      card('When people answer', 'Hours before the start of their last answer, for played sessions.',
+        legend([['Yes', '#A57F12'], ['No', '#2F5F9A']]),
+        chart(a.answer_timing.map((b) => b.bucket), [
+          { name: 'Yes', color: '#A57F12', type: 'bar', values: a.answer_timing.map((b) => b.yes) },
+          { name: 'No', color: '#2F5F9A', type: 'bar', values: a.answer_timing.map((b) => b.no) },
+        ], { wide: true }))),
+    card('Trainings and matches', null, table([
+        ['Kind', (k) => k.kind[0].toUpperCase() + k.kind.slice(1)],
+        ['Teams', (k) => k.teams, { num: true }],
+        ['Player-sessions', (k) => k.player_sessions, { num: true, fmt: n }],
+        ['Came', (k) => ratio(k.came, k.player_sessions), { num: true, fmt: (v, k) => pct(k.came, k.player_sessions) }],
+        ['No answer', (k) => ratio(k.no_reply, k.player_sessions), { num: true, fmt: (v, k) => pct(k.no_reply, k.player_sessions) }],
+        ['No-show', (k) => ratio(k.no_show, k.player_sessions), { num: true, fmt: (v, k) => pct(k.no_show, k.player_sessions) }],
+        ['Publishable', (k) => (k.publishable ? 'Yes' : 'Not yet')],
+      ], a.by_kind)),
+  ];
+}
+
+async function moneyView() {
+  const m = await load('admin_money', { p_include_test: includeTest, p_months: 12 });
+  const out = [el('h1', { text: 'Money' }), el('p', { class: 'lead', text: 'What clubs collected through ReadyUp, ReadyUp\u2019s fees and failed debits. Each currency is shown on its own; nothing is converted.' })];
+  if (!m.currencies.length) out.push(el('div', { class: 'empty', text: 'No collections yet. Amounts appear here after the first club collects through Mollie.' }));
+  for (const c of m.currencies) {
+    const months = m.months.filter((x) => x.currency === c.currency);
+    out.push(el('div', { class: 'tiles' },
+      tile(money(c.collected_cents, c.currency), `collected (${c.currency})`), tile(money(c.fee_cents, c.currency), 'ReadyUp fees'),
+      tile(n(c.collections), 'debits paid'), tile(`${n(c.failed + c.reversed)}`, `failed or reversed (${money(c.failed_cents + c.reversed_cents, c.currency)})`),
+      tile(money(c.scheduled_cents, c.currency), 'scheduled')));
+    out.push(card(`Per month · ${c.currency}`, 'Collected by the month the money came in.',
+      legend([['Collected', '#A57F12'], ['ReadyUp fee', '#2F5F9A'], ['Failed or reversed', '#B5432A']]),
+      chart(months.map((x) => fmtMonth(x.month)), [
+        { name: 'Collected', color: '#A57F12', type: 'bar', values: months.map((x) => x.collected_cents) },
+        { name: 'ReadyUp fee', color: '#2F5F9A', type: 'bar', values: months.map((x) => x.fee_cents) },
+        { name: 'Failed or reversed', color: '#B5432A', type: 'bar', values: months.map((x) => x.failed_cents) },
+      ], { yFmt: (v) => money(Math.round(v / 100) * 100, c.currency).replace(/[.,]00$/, ''), tipLabels: months.map((x) => fmtMonth(x.month)), label: `Money per month in ${c.currency}`, wide: true })));
+  }
+  out.push(card('Clubs', 'Open = charges not collected yet and not waived.', table([
+    ['Club', (c) => c.name, { fmt: (v, c) => el('span', {}, v, c.closed ? el('span', { class: 'pill', text: 'closed' }) : null) }],
+    ['Rate', (c) => Number(c.rate), { num: true, fmt: (v) => `${v}%` }],
+    ['Mollie', (c) => (c.can_receive ? 'Ready' : c.mollie ? 'Connected' : 'No')],
+    ['Bank links', (c) => c.valid_mandates, { num: true }],
+    ['Collected', (c) => c.collected_cents, { num: true, fmt: (v, c) => money(v, c.currency) }],
+    ['Last 30 days', (c) => c.collected_30d_cents, { num: true, fmt: (v, c) => money(v, c.currency) }],
+    ['ReadyUp fee', (c) => c.fee_cents, { num: true, fmt: (v, c) => money(v, c.currency) }],
+    ['Failed', (c) => c.failed, { num: true }],
+    ['Open', (c) => c.open_cents, { num: true, fmt: (v, c) => money(v, c.currency) }],
+  ], m.clubs)));
+  return out;
+}
+
+const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+async function homeView() {
+  const h = await load('admin_home_club', { p_club: homeClubPick, p_include_test: includeTest, p_days: 365 });
+  const out = [el('h1', { text: 'Home club' })];
+  if (!h.club) {
+    out.push(el('div', { class: 'empty' },
+      el('p', { text: 'No club is marked as home club yet. RSRC shows here once it uses ReadyUp and its home club setting is switched on (only ReadyUp can do that).' }),
+      h.test_clubs && h.test_clubs.length ? el('div', { class: 'row' }, el('label', { for: 'pick', text: 'Try this screen with a test club:' }),
+        (() => { const s = el('select', { id: 'pick' }, h.test_clubs.map((c) => el('option', { value: c.id, text: c.name }))); return s; })(),
+        (() => { const b = el('button', { type: 'button', text: 'Open' }); b.addEventListener('click', () => { homeClubPick = $('pick').value; render(); }); return b; })())
+        : el('p', { class: 'note', text: 'Switch on "Include test clubs" to try this screen with a test club\u2019s made-up players.' })));
+    return out;
+  }
+  const c = h.club;
+  out.push(el('p', { class: 'lead', text: `${c.name}${c.test ? ' (test club, made-up players)' : ''}, last ${h.days} days. Members are shown as codes, never names. Left out: injuries, notes with a No, ${h.left_out.under_18_or_no_birth_date} members under 18 (or without a birth date) and ${h.left_out.objections} who objected. ${h.members_included} members included.` }));
+  const tt = h.teams.reduce((s, t) => ({ ps: s.ps + t.player_sessions, came: s.came + t.came, nr: s.nr + t.no_reply, ns: s.ns + t.no_show, ln: s.ln + t.late_no }), { ps: 0, came: 0, nr: 0, ns: 0, ln: 0 });
+  out.push(el('div', { class: 'tiles' },
+    tile(pct(tt.came, tt.ps), 'came (incl. late)'), tile(pct(tt.ps - tt.nr, tt.ps), 'answered in time'),
+    tile(pct(tt.ns, tt.ps), 'said Yes, did not come'), tile(pct(tt.ln, tt.ps), 'late No'), tile(n(h.members_included), 'members included')));
+  out.push(card('Teams', null, table([
+    ['Team', (t) => t.name], ['Members', (t) => t.members, { num: true }], ['Sessions', (t) => t.sessions, { num: true }],
+    ['Came', (t) => ratio(t.came, t.player_sessions), { num: true, fmt: (v, t) => pct(t.came, t.player_sessions) }],
+    ['Late', (t) => t.late, { num: true }], ['Late No', (t) => t.late_no, { num: true }],
+    ['No answer', (t) => t.no_reply, { num: true }], ['No-show', (t) => t.no_show, { num: true }],
+    ['Median answer', (t) => t.median_answer_hours, { num: true, fmt: (v) => (v == null ? '–' : `${v} h`) }],
+    ['Matches W-D-L', (t) => t.matches.won, { fmt: (v, t) => `${t.matches.won}-${t.matches.drawn}-${t.matches.lost}` }],
+    ['Points', (t) => t.matches.points_for - t.matches.points_against, { num: true, fmt: (v, t) => `${t.matches.points_for}–${t.matches.points_against}` }],
+  ], h.teams)));
+  // Attendance per month per team (at most 6 teams drawn; the table has them all).
+  const months = [...new Set(h.months.map((x) => x.month))].sort();
+  const teams = [...new Set(h.months.map((x) => x.team))].slice(0, 6);
+  const colors = ['#A57F12', '#2F5F9A', '#B5432A', '#2E7A4B', '#6B4FA0', '#5E6B73'];
+  out.push(el('div', { class: 'grid' },
+    card('Attendance per month', 'Share of expected players who came, per team.',
+      legend(teams.map((t, i) => [t, colors[i]])),
+      months.length ? chart(months.map(fmtMonth), teams.map((t, i) => ({ name: t, color: colors[i], fmt: (v) => `${v.toFixed(1)}%`,
+        values: months.map((mo) => { const r = h.months.find((x) => x.month === mo && x.team === t); return r && r.player_sessions ? (100 * r.came) / r.player_sessions : null; }) })),
+      { max: 100, yFmt: (v) => `${Math.round(v)}%` }) : el('p', { class: 'note', text: 'No played sessions yet.' })),
+    card('Reasons given for a No', 'The club\u2019s reason labels; free-text notes are never shown.',
+      h.reasons.length ? hbars(h.reasons.slice(0, 12).map((r) => ({ label: r.reason, value: r.count }))) : el('p', { class: 'note', text: 'No reasons yet.' }))));
+  const kinds = ['training', 'match'];
+  out.push(card('By weekday', 'Attendance by day of the week, in the club\u2019s time zone.', table([
+    ['Day', (r) => r.d, { fmt: (v) => WEEKDAYS[v - 1] }],
+    ...kinds.map((k) => [k === 'training' ? 'Trainings' : 'Matches', (r) => (r[k] ? ratio(r[k].came, r[k].player_sessions) : null), { num: true, fmt: (v, r) => (r[k] ? `${pct(r[k].came, r[k].player_sessions)} of ${n(r[k].player_sessions)}` : '–') }]),
+  ], [1, 2, 3, 4, 5, 6, 7].map((d) => ({ d, ...Object.fromEntries(kinds.map((k) => [k, h.weekdays.find((w) => w.weekday === d && w.kind === k)])) })).filter((r) => r.training || r.match))));
+  out.push(card('Members', 'One row per member code. Click a column to sort.', table([
+    ['Code', (m) => m.code], ['Teams', (m) => m.teams || '–'],
+    ['Sessions', (m) => m.player_sessions, { num: true }],
+    ['Came', (m) => ratio(m.came, m.player_sessions), { num: true, fmt: (v, m) => pct(m.came, m.player_sessions) }],
+    ['Late', (m) => m.late, { num: true }], ['No in time', (m) => m.on_time_no, { num: true }], ['Late No', (m) => m.late_no, { num: true }],
+    ['No answer', (m) => m.no_reply, { num: true }], ['No-show', (m) => m.no_show, { num: true }], ['Jokers', (m) => m.jokers, { num: true }],
+    ['Charged', (m) => m.charged_cents, { num: true, fmt: (v) => money(v, c.currency) }],
+    ['Median answer', (m) => m.median_answer_hours, { num: true, fmt: (v) => (v == null ? '–' : `${v} h`) }],
+  ], h.members, 2)));
+  // Objections: RSRC passes them on; found by email, the code is never shown.
+  const email = el('input', { type: 'email', id: 'objemail', placeholder: 'member@example.com', 'aria-label': 'Member email' });
+  const msg = el('p', { class: 'note' });
+  const btn = el('button', { type: 'button', text: 'Record objection' });
+  btn.addEventListener('click', async () => {
+    if (!email.value.trim()) return;
+    btn.disabled = true;
+    try {
+      const ok = await rpc('admin_record_objection', { p_club: c.id, p_email: email.value.trim() });
+      msg.textContent = ok ? 'Recorded. This member is left out from now on.' : 'No member of this club has that email address.';
+      if (ok) { email.value = ''; Object.keys(cache).filter((k) => k.startsWith('admin_home_club')).forEach((k) => delete cache[k]); }
+    } catch (err) { msg.textContent = err.message; }
+    btn.disabled = false;
+  });
+  out.push(card('A member objects', 'When RSRC passes on an objection, enter the member\u2019s email. They are left out of everything on this page from the next load.', el('div', { class: 'row' }, email, btn), msg));
+  if (homeClubPick) {
+    const back = el('button', { class: 'secondary', type: 'button', text: 'Back to the home club', style: 'max-width:260px' });
+    back.addEventListener('click', () => { homeClubPick = null; render(); });
+    out.push(back);
+  }
+  return out;
+}
+
+// Notes shared by Otto, Ivo and Claude.
+async function notesView() {
+  const notes = await rpc('admin_notes');
+  const box = el('textarea', { id: 'newnote', placeholder: 'Write a note for Otto, Ivo and Claude…', 'aria-label': 'New note' });
+  const pin = el('input', { type: 'checkbox', id: 'pinnew' });
+  const save = el('button', { type: 'button', text: 'Add note' });
+  const msg = el('p', { class: 'note' });
+  save.addEventListener('click', async () => {
+    if (!box.value.trim()) return;
+    save.disabled = true;
+    try { await rpc('admin_save_note', { p_body: box.value, p_pinned: pin.checked }); render(); }
+    catch (err) { msg.textContent = err.message; save.disabled = false; }
+  });
+  const when = (n) => new Date(n.created_at).toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) + (n.updated_at && new Date(n.updated_at) - new Date(n.created_at) > 60000 ? ' · edited' : '');
+  const item = (n) => {
+    const cardEl = el('div', { class: 'note-card' + (n.pinned ? ' pinned' : '') });
+    const show = () => {
+      const edit = el('button', { class: 'linkbtn', type: 'button', text: 'Edit' });
+      const pinBtn = el('button', { class: 'linkbtn', type: 'button', text: n.pinned ? 'Unpin' : 'Pin' });
+      const del = el('button', { class: 'linkbtn', type: 'button', text: 'Delete' });
+      edit.addEventListener('click', editMode);
+      pinBtn.addEventListener('click', async () => { await rpc('admin_save_note', { p_id: n.id, p_body: n.body, p_pinned: !n.pinned }); render(); });
+      del.addEventListener('click', async () => { if (confirm('Delete this note for everyone?')) { await rpc('admin_delete_note', { p_id: n.id }); render(); } });
+      cardEl.replaceChildren(
+        el('div', { class: 'meta' }, el('b', { text: n.author }), n.pinned ? el('span', { class: 'pill gold', text: 'pinned' }) : null, el('span', { text: when(n) }), el('span', { class: 'acts' }, edit, pinBtn, del)),
+        el('p', { class: 'body', text: n.body }));
+    };
+    const editMode = () => {
+      const t = el('textarea', { 'aria-label': 'Edit note' }); t.value = n.body;
+      const ok = el('button', { type: 'button', text: 'Save' });
+      const cancel = el('button', { class: 'linkbtn', type: 'button', text: 'Cancel' });
+      ok.addEventListener('click', async () => { ok.disabled = true; try { await rpc('admin_save_note', { p_id: n.id, p_body: t.value, p_pinned: n.pinned }); render(); } catch (err) { alert(err.message); ok.disabled = false; } });
+      cancel.addEventListener('click', show);
+      cardEl.replaceChildren(t, el('div', { class: 'row', style: 'margin-top:10px;align-items:center' }, ok, cancel));
+      t.focus();
+    };
+    show();
+    return cardEl;
+  };
+  return [
+    el('h1', { text: 'Notes' }),
+    el('p', { class: 'lead', text: 'Shared by Otto, Ivo and Claude: ideas, decisions, things to check. Only admins can read them. Claude adds notes signed “Claude”.' }),
+    card('New note', null, box, el('div', { class: 'row', style: 'margin-top:10px;align-items:center' }, save, el('label', { class: 'note', style: 'margin:0' }, pin, ' Pin to the top')), msg),
+    ...(notes.length ? notes.map(item) : [el('div', { class: 'empty', text: 'No notes yet.' })]),
+  ];
+}
+
+// ---------- start ----------
+(async () => {
+  const key = store.get('readyup.admin.key') || OWN_KEY;
+  const s = await refresh(store.get(key), key).catch(() => null);
+  if (s) await enter(s, key); else showLogin();
+})();
+})();
+</script>
+</body>
+</html>

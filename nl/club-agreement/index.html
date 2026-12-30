@@ -454,24 +454,32 @@ form.contact .small{font-size:13px;color:#6B6B67;margin:0}
     const login = document.querySelector('.acts a.login');
     login.textContent = "App";
     document.querySelectorAll('[data-login]').forEach((a) => (a.textContent = "Open de app"));
-    const uid = s.user && s.user.id, KEY = 'readyup.site.presenter';
-    const show = () => {
-      if (document.querySelector('.acts a.present')) return;
+    // Extra buttons for some accounts: "Present" for presenters, "Admin" for Otto and Ivo. Each is
+    // remembered per account, so it shows at once on the next page and is checked again in the background.
+    const uid = s.user && s.user.id;
+    const extras = [
+      { cls: 'present', rpc: 'am_presenter', key: 'readyup.site.presenter', href: '/present/?lang=nl', text: "Presenteren" },
+      { cls: 'admin', rpc: 'am_platform_admin', key: 'readyup.site.admin', href: '/admin/', text: "Beheer" },
+    ];
+    const show = (x) => {
+      if (document.querySelector('.acts a.' + x.cls)) return;
       const a = document.createElement('a');
-      a.className = 'present';
-      a.href = '/present/?lang=nl';
-      a.textContent = "Presenteren";
+      a.className = x.cls;
+      a.href = x.href;
+      a.textContent = x.text;
       login.before(a);
     };
-    if (uid && localStorage.getItem(KEY) === uid) show();
+    for (const x of extras) if (uid && localStorage.getItem(x.key) === uid) show(x);
     if (s.expires_at * 1000 < Date.now()) return;
-    fetch('https://bbhygkwphpoxjmnoqdsu.supabase.co/rest/v1/rpc/am_presenter', { method: 'POST', headers: { apikey: 'sb_publishable_5Z0HmsUOBe7eXeJgJlvp6w_GJsGczkt', authorization: 'Bearer ' + s.access_token, 'content-type': 'application/json' }, body: '{}' })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((v) => {
-        if (v === true) { localStorage.setItem(KEY, uid); show(); }
-        else if (v === false) { localStorage.removeItem(KEY); const p = document.querySelector('.acts a.present'); if (p) p.remove(); }
-      })
-      .catch(() => {});
+    for (const x of extras) {
+      fetch('https://bbhygkwphpoxjmnoqdsu.supabase.co/rest/v1/rpc/' + x.rpc, { method: 'POST', headers: { apikey: 'sb_publishable_5Z0HmsUOBe7eXeJgJlvp6w_GJsGczkt', authorization: 'Bearer ' + s.access_token, 'content-type': 'application/json' }, body: '{}' })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((v) => {
+          if (v === true) { localStorage.setItem(x.key, uid); show(x); }
+          else if (v === false) { localStorage.removeItem(x.key); const p = document.querySelector('.acts a.' + x.cls); if (p) p.remove(); }
+        })
+        .catch(() => {});
+    }
   } catch {}
 })();
 (() => {
