@@ -464,7 +464,7 @@ form.contact .small{font-size:13px;color:#6B6B67;margin:0}
 </section>
 <section>
   <h2>Hoe het geld loopt</h2>
-  <p class="intro">Je kiest in de app via welke betaaldienst je club int. Het percentage van ReadyUp is bij beide gelijk en spelers betalen nooit extra.</p>
+  <p class="intro">Met een KvK-nummer int je club via Mollie, zonder via Stripe. Het percentage van ReadyUp is bij beide gelijk en spelers betalen nooit extra.</p>
   <details class="route route-top" open>
     <summary><span class="route-name">Mollie</span><span class="route-who">Voor clubs en teams met een KvK-nummer</span><span class="route-tag">Aanbevolen</span></summary>
     <div class="route-body">
@@ -479,24 +479,24 @@ form.contact .small{font-size:13px;color:#6B6B67;margin:0}
     <ol class="mc-steps"><li class="mc-step mc-1"><span class="mc-n" aria-hidden="true">1</span><h3>Kosten op het saldo</h3><p>Gedurende de maand komen kosten op het saldo van de speler, tegen de prijzen van de club.</p></li><li class="mc-step mc-2"><span class="mc-n" aria-hidden="true">2</span><h3>Overzicht vooraf</h3><p>Vijf dagen voor de incasso krijgt de speler een overzicht van elke post.</p></li><li class="mc-step mc-3"><span class="mc-n" aria-hidden="true">3</span><h3>Incasso per maand</h3><p>Als het saldo het minimum van de club heeft bereikt (minstens €10). Aan het eind van het seizoen alles vanaf €1.</p></li><li class="mc-step mc-4"><span class="mc-n" aria-hidden="true">4</span><h3>Naar de club</h3><p>Mollie int per incasso of kaart op de eigen Mollie-rekening van de club. Het percentage van ReadyUp gaat er automatisch af; Mollie’s €0,35 per incasso betaalt de club.</p></li></ol>
     <p class="mc-loop">Daarna begint het weer bij 1, voor de volgende maand.</p>
   </div>
-      <div class="example"><table><tr><td>Gelukte incasso</td><td>€0,35</td></tr><tr><td>Teruggeboekte incasso</td><td>€10</td></tr><tr><td>Mislukte incasso</td><td>€0,95</td></tr><tr><td>Prijs per gemiste activiteit</td><td>Vrij te kiezen</td></tr><tr><td>KvK-nummer</td><td>Nodig</td></tr></table></div>
+      <div class="example"><table><tr><td>Gelukte incasso</td><td>€0,35</td></tr><tr><td>Teruggeboekte incasso</td><td>€10</td></tr><tr><td>Mislukte incasso</td><td>€0,95</td></tr><tr><td>Uitbetaling op de bank</td><td>Volgens je schema bij Mollie</td></tr><tr><td>KvK-nummer</td><td>Nodig</td></tr></table></div>
     </div>
   </details>
   <details class="route">
-    <summary><span class="route-name">Stripe</span><span class="route-who">Ook zonder KvK-nummer</span></summary>
+    <summary><span class="route-name">Stripe</span><span class="route-who">Alleen voor teams zonder KvK-nummer</span></summary>
     <div class="route-body">
-      <p>Eén volwassene opent het account en legitimeert zich bij Stripe. Stripe beslist of het je team accepteert. Het minimum van €2 is een eigen regel van ReadyUp.</p>
+      <p>Eén volwassene opent het account en legitimeert zich bij Stripe. Stripe beslist of het je team accepteert. De club krijgt het geld 8 weken na de geplande incassodatum op de bank, uit voorzorg: zo lang kan een speler een incasso zonder reden laten terugboeken.</p>
       <div class="mc" role="group" aria-label="De maandelijkse geldcyclus">
     <svg class="mc-ring" viewBox="0 0 760 560" aria-hidden="true">
       <defs><marker id="mc-arrow-Stripe" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#D4AF37"/></marker></defs>
       <circle cx="380" cy="280" r="200" fill="none" stroke="#E7E2CF" stroke-width="3"/>
       <g fill="none" stroke="#D4AF37" stroke-width="4" stroke-linecap="round"><path d="M 480.0 106.8 A 200 200 0 0 1 553.2 180.0" marker-end="url(#mc-arrow-Stripe)"/><path d="M 553.2 380.0 A 200 200 0 0 1 480.0 453.2" marker-end="url(#mc-arrow-Stripe)"/><path d="M 280.0 453.2 A 200 200 0 0 1 206.8 380.0" marker-end="url(#mc-arrow-Stripe)"/><path d="M 206.8 180.0 A 200 200 0 0 1 280.0 106.8" marker-end="url(#mc-arrow-Stripe)"/></g>
     </svg>
-    <div class="mc-centre"><b>Elke maand</b><span>Het geld gaat rechtstreeks naar de club. ReadyUp houdt het nooit vast.</span></div>
-    <ol class="mc-steps"><li class="mc-step mc-1"><span class="mc-n" aria-hidden="true">1</span><h3>Kosten op het saldo</h3><p>Gedurende de maand komen kosten op het saldo van de speler, tegen de prijzen van de club.</p></li><li class="mc-step mc-2"><span class="mc-n" aria-hidden="true">2</span><h3>Overzicht vooraf</h3><p>Vijf dagen voor de incasso krijgt de speler een overzicht van elke post.</p></li><li class="mc-step mc-3"><span class="mc-n" aria-hidden="true">3</span><h3>Incasso per maand</h3><p>Als het saldo het minimum van de club heeft bereikt (minstens €10). Aan het eind van het seizoen alles vanaf €1.</p></li><li class="mc-step mc-4"><span class="mc-n" aria-hidden="true">4</span><h3>Naar de club</h3><p>Stripe int per incasso op het eigen Stripe-account van de club. Het percentage van ReadyUp gaat er automatisch af; de club betaalt de €0,35 per incasso van Stripe.</p></li></ol>
+    <div class="mc-centre"><b>Elke maand</b><span>Het geld gaat naar het eigen Stripe-account van de club, niet naar ReadyUp.</span></div>
+    <ol class="mc-steps"><li class="mc-step mc-1"><span class="mc-n" aria-hidden="true">1</span><h3>Kosten op het saldo</h3><p>Gedurende de maand komen kosten op het saldo van de speler, tegen de prijzen van de club.</p></li><li class="mc-step mc-2"><span class="mc-n" aria-hidden="true">2</span><h3>Overzicht vooraf</h3><p>Vijf dagen voor de incasso krijgt de speler een overzicht van elke post.</p></li><li class="mc-step mc-3"><span class="mc-n" aria-hidden="true">3</span><h3>Incasso per maand</h3><p>Als het saldo het minimum van de club heeft bereikt (minstens €10). Aan het eind van het seizoen alles vanaf €1.</p></li><li class="mc-step mc-4"><span class="mc-n" aria-hidden="true">4</span><h3>Naar de club</h3><p>Stripe int per incasso op het eigen Stripe-account van de club. Het percentage van ReadyUp gaat er automatisch af; de club betaalt de €0,35 per incasso van Stripe. Na 8 weken gaat het naar de bank.</p></li></ol>
     <p class="mc-loop">Daarna begint het weer bij 1, voor de volgende maand.</p>
   </div>
-      <div class="example"><table><tr><td>Gelukte incasso</td><td>€0,35</td></tr><tr><td>Teruggeboekte incasso</td><td>€15</td></tr><tr><td>Mislukte incasso</td><td>€3,50</td></tr><tr><td>Prijs per gemiste activiteit</td><td>Gratis of minstens €2</td></tr><tr><td>KvK-nummer</td><td>Niet nodig voor een team zonder inschrijving</td></tr></table></div>
+      <div class="example"><table><tr><td>Gelukte incasso</td><td>€0,35</td></tr><tr><td>Teruggeboekte incasso</td><td>€15</td></tr><tr><td>Mislukte incasso</td><td>€3,50</td></tr><tr><td>Uitbetaling op de bank</td><td>8 weken na de geplande incassodatum</td></tr><tr><td>KvK-nummer</td><td>Niet nodig</td></tr></table></div>
     </div>
   </details>
 </section>
