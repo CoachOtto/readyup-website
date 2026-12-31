@@ -190,6 +190,12 @@ footer{width:100%;max-width:1180px;margin:0 auto;padding:0 40px 28px;color:#6B6B
 @media (max-width:720px){footer{padding:0 20px 24px}}
 footer a{color:#5C5C5C}
 footer .company{margin:6px 0 0}
+footer .foot-stores{margin:10px 0 0}
+footer .stores{justify-content:flex-start;gap:8px;margin:0}
+footer .stores .badge img{width:101px;height:30px}
+footer .badge{border-radius:5px}
+footer .stores .store{width:101px;height:30px;padding:0 9px;border-radius:5px}
+footer .store small{font-size:7px}footer .store b{font-size:11px}
 .acts a.login{background:#D4AF37;color:#141414;opacity:1;border-radius:999px;padding:4px 14px}
 .acts a.login:hover{text-decoration:none;filter:brightness(1.08)}
 .hero .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
@@ -204,7 +210,8 @@ footer .company{margin:6px 0 0}
 .store small{font-size:11px;color:#BDBDB6}
 .store b{font-size:19px;font-weight:600;letter-spacing:-.01em}
 a.store:hover{border-color:#D4AF37}
-span.store{opacity:.6;cursor:default}
+span.store{cursor:default}span.store b{color:#B5B5B0}span.store small{color:#8A8A85}
+@media (max-width:720px){.stores{gap:10px}.stores .badge img{width:160px;height:48px}.stores .store{width:160px;height:48px;padding:0 14px}}
 .ask{background:#111;color:#F2F2EE;border-radius:24px;padding:32px;margin:48px 0 0;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
 .ask h2{font-size:clamp(30px,4.5vw,44px);margin:0 0 6px}
 .ask p{margin:0;color:#BDBDB6;max-width:520px}
@@ -304,6 +311,7 @@ form.contact .small{font-size:13px;color:#6B6B67;margin:0}
 .ph-answers span{flex:1;border-radius:12px;padding:10px 6px;text-align:center;font-size:13px;font-weight:600;color:#fff}
 .ph-answers .yes{background:#1B7A3A}.ph-answers .no{background:#141414}
 .home{padding-top:230px;display:flex;flex-direction:column;gap:120px}
+.home>.stores{margin:-56px 0 -50px}
 .home .idea{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:64px;align-items:center;margin:0}
 .home .idea.flip>div:first-child{order:2}
 .home .idea h2{font-size:clamp(46px,6vw,76px);line-height:.95;margin:0 0 14px}
@@ -396,6 +404,7 @@ form.contact .small{font-size:13px;color:#6B6B67;margin:0}
   .phone{width:72%}
   .ph-answers span{font-size:12px;padding:9px 4px}
   .home{padding-top:120px;gap:80px}
+  .home>.stores{margin:-76px 0 -30px}
   .home .idea{grid-template-columns:1fr;gap:24px}
   .home .idea.flip>div:first-child{order:0}
   .switch{margin-top:-20px}
@@ -438,7 +447,7 @@ form.contact .small{font-size:13px;color:#6B6B67;margin:0}
 </main>
 <footer>
   © 2026 ReadyUp · <a href="/contact/">Contact</a> · <a href="/privacy/">Privacy policy</a> · <a href="/terms/">Terms of use</a> · <a href="/club-agreement/">Club agreement</a> · <a href="/delete-account/">Delete your account</a> · <a href="mailto:support@readyup.team">support@readyup.team</a>
-  <p class="company">Get the app: <a href="https://play.google.com/store/apps/details?id=team.readyup.app" rel="noopener">Google Play</a> · iPhone: coming soon</p>
+  <p class="foot-stores"><div class="stores"><a class="badge" href="https://play.google.com/store/apps/details?id=team.readyup.app" rel="noopener"><img src="/img/google-play-en.png" alt="Get it on Google Play" width="175" height="52"></a><span class="store" aria-disabled="true"><small>Coming soon to the</small><b>App Store</b></span></div></p>
   <p class="company">ReadyUp v.o.f. · KvK 42241916 · Nieuwemeerdijk 268, 1171 NR Badhoevedorp, the Netherlands</p>
 </footer>
 <script>(() => {
