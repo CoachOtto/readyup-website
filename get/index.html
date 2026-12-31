@@ -11,7 +11,8 @@ main{max-width:400px;padding:32px 24px;text-align:center}
 h1{font:800 56px/1 Barlow,Impact,sans-serif;text-transform:uppercase;margin:0 0 14px}h1 span{color:#D4AF37}
 p{color:#BDBDB6;margin:0 0 24px}
 .stores{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
-.store{display:inline-flex;flex-direction:column;justify-content:center;min-width:168px;height:52px;padding:0 20px;border-radius:12px;background:#000;border:1px solid #5C5C58;color:#fff;text-decoration:none;text-align:left;line-height:1.15}
+.badge{display:inline-block;line-height:0;border-radius:9px}.badge img{display:block;width:175px;height:52px}
+.store{display:inline-flex;flex-direction:column;justify-content:center;box-sizing:border-box;width:175px;height:52px;padding:0 18px;border-radius:9px;background:#000;border:1px solid #A6A6A6;color:#fff;text-decoration:none;text-align:left;line-height:1.15}
 .store small{font-size:11px;color:#BDBDB6}.store b{font-size:19px;font-weight:600}
 span.store{opacity:.6}
 a.btn{display:block;padding:15px;border-radius:999px;font-weight:600;text-decoration:none;margin-top:22px;border:1px solid #4A4A47;color:#F2F2EE}
@@ -23,7 +24,7 @@ a:focus-visible{outline:3px solid #D4AF37;outline-offset:3px}
   <h1>Ready<span>Up</span></h1>
   <p id="intro">The attendance app for sports teams.</p>
   <div class="stores">
-    <a class="store" id="play" href="https://play.google.com/store/apps/details?id=team.readyup.app"><small data-en="Get it on" data-nl="Ontdek het op">Get it on</small><b>Google Play</b></a>
+    <a class="badge" id="play" href="https://play.google.com/store/apps/details?id=team.readyup.app"><img id="play-img" src="/img/google-play-en.png" alt="Get it on Google Play" width="175" height="52"></a>
     <span class="store" id="apple"><small data-en="Coming soon to the" data-nl="Binnenkort in de">Coming soon to the</small><b>App Store</b></span>
   </div>
   <a class="btn" id="web" href="/app/">Use ReadyUp in your browser</a>
@@ -42,6 +43,7 @@ a:focus-visible{outline:3px solid #D4AF37;outline-offset:3px}
     document.getElementById('intro').textContent = 'De opkomst-app voor sportteams.';
     document.getElementById('web').textContent = 'Gebruik ReadyUp in je browser';
     [].forEach.call(document.querySelectorAll('[data-nl]'), function (el) { el.textContent = el.getAttribute('data-nl'); });
+    var img = document.getElementById('play-img'); img.src = '/img/google-play-nl.png'; img.alt = 'Ontdek het op Google Play';
   }
   if (android) { location.replace(play.href); return; }
   if (ios && APP_STORE) { location.replace(APP_STORE); return; }

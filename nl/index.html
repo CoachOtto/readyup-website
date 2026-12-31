@@ -199,7 +199,8 @@ footer .company{margin:6px 0 0}
 .btn.ghost{border:1px solid rgba(255,255,255,.4);color:#fff}
 .btn.big{padding:16px 30px;font-size:18px}
 .stores{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:18px}
-.store{display:inline-flex;flex-direction:column;justify-content:center;min-width:168px;height:52px;padding:0 20px;border-radius:12px;background:#000;border:1px solid #5C5C58;color:#fff;text-decoration:none;text-align:left;line-height:1.15}
+.badge{display:inline-block;line-height:0;border-radius:9px}.badge img{display:block;width:175px;height:52px}
+.store{display:inline-flex;flex-direction:column;justify-content:center;box-sizing:border-box;width:175px;height:52px;padding:0 18px;border-radius:9px;background:#000;border:1px solid #A6A6A6;color:#fff;text-decoration:none;text-align:left;line-height:1.15}
 .store small{font-size:11px;color:#BDBDB6}
 .store b{font-size:19px;font-weight:600;letter-spacing:-.01em}
 a.store:hover{border-color:#D4AF37}
@@ -414,7 +415,7 @@ form.contact .small{font-size:13px;color:#6B6B67;margin:0}
   <h1>Iedereen <span class="gold">ready</span>,<br>elke training.</h1>
   <p>De opkomst-app voor sportteams.</p>
   <div class="actions"><a class="btn gold big magnetic" href="/nl/contact/">Neem contact op</a><a class="btn ghost big" href="/app/" data-login>Inloggen</a></div>
-  <div class="stores"><a class="store" href="https://play.google.com/store/apps/details?id=team.readyup.app" rel="noopener"><small>Ontdek het op</small><b>Google Play</b></a><span class="store" aria-disabled="true"><small>Binnenkort in de</small><b>App Store</b></span></div>
+  <div class="stores"><a class="badge" href="https://play.google.com/store/apps/details?id=team.readyup.app" rel="noopener"><img src="/img/google-play-nl.png" alt="Ontdek het op Google Play" width="175" height="52"></a><span class="store" aria-disabled="true"><small>Binnenkort in de</small><b>App Store</b></span></div>
   <div class="stage has-video">
     <video class="promo-video" src="/video/readyup-promo-nl.mp4" poster="/video/readyup-promo-nl.jpg" muted playsinline preload="auto" aria-label="ReadyUp in 30 seconden"></video>
     <a class="promo-cta" href="/app/sign-up" hidden aria-label="Meld je club aan"></a>
