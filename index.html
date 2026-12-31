@@ -198,6 +198,12 @@ footer .company{margin:6px 0 0}
 .btn.gold:hover{filter:brightness(1.06)}
 .btn.ghost{border:1px solid rgba(255,255,255,.4);color:#fff}
 .btn.big{padding:16px 30px;font-size:18px}
+.stores{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+.store{display:inline-flex;flex-direction:column;justify-content:center;min-width:168px;height:52px;padding:0 20px;border-radius:12px;background:#000;border:1px solid #5C5C58;color:#fff;text-decoration:none;text-align:left;line-height:1.15}
+.store small{font-size:11px;color:#BDBDB6}
+.store b{font-size:19px;font-weight:600;letter-spacing:-.01em}
+a.store:hover{border-color:#D4AF37}
+span.store{opacity:.6;cursor:default}
 .ask{background:#111;color:#F2F2EE;border-radius:24px;padding:32px;margin:48px 0 0;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
 .ask h2{font-size:clamp(30px,4.5vw,44px);margin:0 0 6px}
 .ask p{margin:0;color:#BDBDB6;max-width:520px}
@@ -408,6 +414,7 @@ form.contact .small{font-size:13px;color:#6B6B67;margin:0}
   <h1>Everyone <span class="gold">ready</span>,<br>every session.</h1>
   <p>The attendance app for sports teams.</p>
   <div class="actions"><a class="btn gold big magnetic" href="/contact/">Get in touch</a><a class="btn ghost big" href="/app/" data-login>Log in</a></div>
+  <div class="stores"><a class="store" href="https://play.google.com/store/apps/details?id=team.readyup.app" rel="noopener"><small>Get it on</small><b>Google Play</b></a><span class="store" aria-disabled="true"><small>Coming soon to the</small><b>App Store</b></span></div>
   <div class="stage has-video">
     <video class="promo-video" src="/video/readyup-promo-en.mp4" poster="/video/readyup-promo-en.jpg" muted playsinline preload="auto" aria-label="ReadyUp in 30 seconds"></video>
     <a class="promo-cta" href="/app/sign-up" hidden aria-label="Sign up your club"></a>
@@ -455,6 +462,7 @@ form.contact .small{font-size:13px;color:#6B6B67;margin:0}
 </main>
 <footer>
   © 2026 ReadyUp · <a href="/contact/">Contact</a> · <a href="/privacy/">Privacy policy</a> · <a href="/terms/">Terms of use</a> · <a href="/club-agreement/">Club agreement</a> · <a href="/delete-account/">Delete your account</a> · <a href="mailto:support@readyup.team">support@readyup.team</a>
+  <p class="company">Get the app: <a href="https://play.google.com/store/apps/details?id=team.readyup.app" rel="noopener">Google Play</a> · iPhone: coming soon</p>
   <p class="company">ReadyUp v.o.f. · KvK 42241916 · Nieuwemeerdijk 268, 1171 NR Badhoevedorp, the Netherlands</p>
 </footer>
 <script>(() => {

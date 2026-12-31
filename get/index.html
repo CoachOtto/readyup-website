@@ -1,0 +1,57 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get ReadyUp</title><meta name="description" content="Download ReadyUp, the attendance app for sports teams.">
+<link rel="canonical" href="https://readyup.team/get/"><link rel="icon" href="/favicon.png">
+<meta property="og:title" content="Get ReadyUp"><meta property="og:image" content="https://readyup.team/og-en.jpg">
+<style>
+@font-face{font-family:Barlow;src:url(/fonts/BarlowCondensed_800ExtraBold.woff2) format('woff2');font-weight:800;font-display:swap}
+@font-face{font-family:Inter;src:url(/fonts/Inter_400Regular.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url(/fonts/Inter_600SemiBold.woff2) format('woff2');font-weight:600;font-display:swap}
+body{margin:0;background:#141414;color:#F2F2EE;font:16px/1.5 Inter,system-ui,sans-serif;display:flex;min-height:100vh;align-items:center;justify-content:center}
+main{max-width:400px;padding:32px 24px;text-align:center}
+h1{font:800 56px/1 Barlow,Impact,sans-serif;text-transform:uppercase;margin:0 0 14px}h1 span{color:#D4AF37}
+p{color:#BDBDB6;margin:0 0 24px}
+.stores{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.store{display:inline-flex;flex-direction:column;justify-content:center;min-width:168px;height:52px;padding:0 20px;border-radius:12px;background:#000;border:1px solid #5C5C58;color:#fff;text-decoration:none;text-align:left;line-height:1.15}
+.store small{font-size:11px;color:#BDBDB6}.store b{font-size:19px;font-weight:600}
+span.store{opacity:.6}
+a.btn{display:block;padding:15px;border-radius:999px;font-weight:600;text-decoration:none;margin-top:22px;border:1px solid #4A4A47;color:#F2F2EE}
+a.gold{background:#D4AF37;color:#141414;border:0}
+a:focus-visible{outline:3px solid #D4AF37;outline-offset:3px}
+[hidden]{display:none!important}
+</style>
+<main>
+  <h1>Ready<span>Up</span></h1>
+  <p id="intro">The attendance app for sports teams.</p>
+  <div class="stores">
+    <a class="store" id="play" href="https://play.google.com/store/apps/details?id=team.readyup.app"><small data-en="Get it on" data-nl="Ontdek het op">Get it on</small><b>Google Play</b></a>
+    <span class="store" id="apple"><small data-en="Coming soon to the" data-nl="Binnenkort in de">Coming soon to the</small><b>App Store</b></span>
+  </div>
+  <a class="btn" id="web" href="/app/">Use ReadyUp in your browser</a>
+</main>
+<script>
+(function () {
+  var APP_STORE = null;
+  var ua = navigator.userAgent;
+  var android = /Android/i.test(ua), ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && 'ontouchend' in document);
+  var insta = /Instagram/i.test(ua) || /instagram\./i.test(document.referrer);
+  var nl = (navigator.language || '').toLowerCase().indexOf('nl') === 0;
+  var play = document.getElementById('play');
+  play.href += '&referrer=' + encodeURIComponent('utm_source=' + (insta ? 'instagram' : 'readyup.team') + '&utm_medium=get-link');
+  if (nl) {
+    document.documentElement.lang = 'nl';
+    document.getElementById('intro').textContent = 'De opkomst-app voor sportteams.';
+    document.getElementById('web').textContent = 'Gebruik ReadyUp in je browser';
+    [].forEach.call(document.querySelectorAll('[data-nl]'), function (el) { el.textContent = el.getAttribute('data-nl'); });
+  }
+  if (android) { location.replace(play.href); return; }
+  if (ios && APP_STORE) { location.replace(APP_STORE); return; }
+  if (ios) {
+    // No iPhone app yet: say so, and make the browser version the main button.
+    document.getElementById('intro').textContent = nl
+      ? 'De iPhone-app komt binnenkort. Tot die tijd werkt ReadyUp precies hetzelfde in je browser.'
+      : 'The iPhone app is coming soon. Until then, ReadyUp works just the same in your browser.';
+    document.getElementById('web').className = 'btn gold';
+    play.hidden = true;
+  }
+})();
+</script>
